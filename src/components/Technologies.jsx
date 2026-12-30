@@ -8,53 +8,77 @@ import {
 	FaReact,
 } from "react-icons/fa";
 import {
+	SiDjango,
 	SiFastapi,
 	SiGo,
+	SiGtk,
+	SiJsonwebtokens,
 	SiPostgresql,
 	SiPydantic,
 	SiSqlite,
 	SiTailwindcss,
+	SiTypescript,
 } from "react-icons/si";
+import { FiBox, FiCloud, FiDatabase, FiLayers, FiServer } from "react-icons/fi";
 import { motion } from "framer-motion";
 
-const categories = [
+const skillGroups = [
 	{
+		index: "01",
 		title: "Languages",
-		description: "The languages I use to build software.",
+		note: "Core languages across services and interfaces.",
 		items: [
-			{ name: "Python", icon: FaPython },
-			{ name: "Go", icon: SiGo },
+			{ name: "Python", icon: FaPython, primary: true },
+			{ name: "Go", icon: SiGo, primary: true },
+			{ name: "SQL", icon: FiDatabase, primary: true },
+			{ name: "TypeScript", icon: SiTypescript },
 			{ name: "JavaScript", icon: FaJs },
-			{ name: "SQL", icon: SiPostgresql },
 		],
 	},
 	{
-		title: "Backend",
-		description: "APIs, validation, and relational storage.",
+		index: "02",
+		title: "Backend & APIs",
+		note: "Service logic, validation, auth, and migrations.",
 		items: [
-			{ name: "FastAPI", icon: SiFastapi },
+			{ name: "FastAPI", icon: SiFastapi, primary: true },
+			{ name: "Django REST Framework", icon: SiDjango, primary: true },
 			{ name: "Pydantic", icon: SiPydantic },
-			{ name: "PostgreSQL", icon: SiPostgresql },
+			{ name: "SQLAlchemy", icon: FiBox },
+			{ name: "Alembic", icon: FiLayers },
+			{ name: "REST APIs", icon: FiServer },
+			{ name: "JWT Auth", icon: SiJsonwebtokens },
+		],
+	},
+	{
+		index: "03",
+		title: "Databases",
+		note: "Relational storage for web apps and local tools.",
+		items: [
+			{ name: "PostgreSQL", icon: SiPostgresql, primary: true },
 			{ name: "SQLite", icon: SiSqlite },
 		],
 	},
 	{
-		title: "Frontend",
-		description: "Clean interfaces wired to backend APIs.",
+		index: "04",
+		title: "Interfaces & Desktop",
+		note: "Connecting APIs and tools to usable apps.",
 		items: [
 			{ name: "React", icon: FaReact },
 			{ name: "Tailwind CSS", icon: SiTailwindcss },
-			{ name: "JavaScript", icon: FaJs },
+			{ name: "GTK4", icon: SiGtk },
+			{ name: "Libadwaita", icon: FaLinux },
 		],
 	},
 	{
-		title: "Tools & Infrastructure",
-		description: "Day-to-day tooling to build, test, and ship.",
+		index: "05",
+		title: "Tooling & Cloud",
+		note: "Shipping, packaging, and running on Linux.",
 		items: [
+			{ name: "Linux", icon: FaLinux },
 			{ name: "Git", icon: FaGitAlt },
 			{ name: "GitHub", icon: FaGithub },
 			{ name: "Docker", icon: FaDocker },
-			{ name: "Linux", icon: FaLinux },
+			{ name: "Azure VM", icon: FiCloud },
 		],
 	},
 ];
@@ -63,70 +87,75 @@ export const Technologies = () => {
 	return (
 		<section
 			id="skills"
-			className="scroll-mt-20 border-b border-[var(--border)] py-14 sm:py-20"
+			className="scroll-mt-16 border-b border-[var(--border)] px-0 py-12 sm:px-2 sm:py-20 lg:px-4"
 		>
 			<motion.div
-				initial={{ opacity: 0, y: 18 }}
+				initial={{ opacity: 0, y: 16 }}
 				whileInView={{ opacity: 1, y: 0 }}
 				viewport={{ once: true }}
 				transition={{ duration: 0.45 }}
-				className="mb-10"
+				className="mb-8 sm:mb-12"
 			>
-				<p className="font-mono-ui mb-3 text-xs uppercase tracking-[0.16em] text-[var(--fg-muted)]">
+				<p className="font-mono-ui mb-3 text-[11px] uppercase tracking-[0.16em] text-[var(--fg-muted)] sm:text-xs">
 					02 / Skills
 				</p>
-				<h2 className="font-display text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-[var(--fg)] sm:text-4xl lg:text-[2.75rem]">
-					Tools I use to build.
+				<h2 className="font-display text-[clamp(1.95rem,6vw,2.9rem)] font-medium leading-[1.08] tracking-[-0.028em] text-[var(--fg)]">
+					Tools I use to{" "}
+					<span className="font-normal text-[var(--fg-secondary)]">build</span>
+					<span className="text-[var(--accent)]">.</span>
 				</h2>
-				<p className="mt-3 max-w-2xl text-[0.95rem] leading-7 text-[var(--fg-muted)]">
-					A focused set of technologies across backend services, databases,
-					web interfaces, and Linux infrastructure.
+				<p className="mt-3 max-w-[56ch] text-[0.95rem] leading-[1.7] text-[var(--fg-muted)] sm:text-base">
+					A focused stack centered on Python and Go backends, relational
+					databases, and clean tooling on Linux.
 				</p>
 			</motion.div>
 
-			<div className="grid gap-4 md:grid-cols-2">
-				{categories.map((category, categoryIndex) => (
+			<div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+				{skillGroups.map((group, idx) => (
 					<motion.div
-						key={category.title}
-						initial={{ opacity: 0, y: 18 }}
+						key={group.title}
+						initial={{ opacity: 0, y: 12 }}
 						whileInView={{ opacity: 1, y: 0 }}
 						viewport={{ once: true }}
-						transition={{
-							duration: 0.45,
-							delay: categoryIndex * 0.05,
-						}}
-						className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-card)] sm:p-6"
+						transition={{ duration: 0.4, delay: idx * 0.04 }}
+						className="grid grid-cols-1 gap-4 py-6 sm:py-7 md:grid-cols-[minmax(0,0.42fr)_minmax(0,1fr)] md:items-start md:gap-8 lg:gap-12"
 					>
-						<div className="mb-5 flex items-start justify-between gap-4">
+						<div className="flex items-baseline gap-3 md:flex-col md:gap-1">
+							<span className="font-mono-ui text-xs text-[var(--fg-muted)]">
+								{group.index}
+							</span>
 							<div>
-								<h3 className="text-base font-semibold tracking-[-0.015em] text-[var(--fg)]">
-									{category.title}
+								<h3 className="text-[1.02rem] font-semibold tracking-[-0.015em] text-[var(--fg)] sm:text-lg">
+									{group.title}
 								</h3>
-								<p className="mt-1 text-sm text-[var(--fg-muted)]">
-									{category.description}
+								<p className="mt-1 hidden text-sm leading-6 text-[var(--fg-muted)] md:block">
+									{group.note}
 								</p>
 							</div>
-							<span className="font-mono-ui text-xs text-[var(--fg-muted)]">
-								0{categoryIndex + 1}
-							</span>
 						</div>
 
-						<div className="grid grid-cols-2 gap-2.5">
-							{category.items.map((item) => {
+						<div className="flex flex-wrap items-center gap-x-5 gap-y-3 sm:gap-x-6 sm:gap-y-3.5 md:pt-1">
+							{group.items.map((item) => {
 								const Icon = item.icon;
 								return (
-									<div
+									<span
 										key={item.name}
-										className="flex min-w-0 items-center gap-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 transition-colors hover:border-[var(--border-strong)]"
+										className={`inline-flex items-center gap-2 text-[0.925rem] sm:text-[0.975rem] ${
+											item.primary
+												? "font-semibold text-[var(--fg)]"
+												: "font-normal text-[var(--fg-secondary)]"
+										}`}
 									>
 										<Icon
-											className="h-4 w-4 shrink-0 text-[var(--fg-secondary)]"
+											className={`h-4 w-4 shrink-0 ${
+												item.primary
+													? "text-[var(--accent)]"
+													: "text-[var(--fg-muted)]"
+											}`}
 											aria-hidden="true"
 										/>
-										<span className="truncate text-xs font-medium text-[var(--fg)] sm:text-sm">
-											{item.name}
-										</span>
-									</div>
+										{item.name}
+									</span>
 								);
 							})}
 						</div>

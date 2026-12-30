@@ -25,7 +25,13 @@ function App() {
 
 				<Navbar />
 
-				<main className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+				<main
+					className="mx-auto w-full max-w-6xl"
+					style={{
+						paddingLeft: "max(1rem, env(safe-area-inset-left))",
+						paddingRight: "max(1rem, env(safe-area-inset-right))",
+					}}
+				>
 					<Hero />
 					<About />
 					<Technologies />

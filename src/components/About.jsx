@@ -6,24 +6,28 @@ export const About = () => {
 	return (
 		<section
 			id="about"
-			className="scroll-mt-20 border-b border-[var(--border)] py-14 sm:py-20"
+			className="scroll-mt-16 border-b border-[var(--border)] px-0 py-12 sm:px-2 sm:py-20 lg:px-4"
 		>
 			<motion.div
 				initial={{ opacity: 0, y: 18 }}
 				whileInView={{ opacity: 1, y: 0 }}
 				viewport={{ once: true }}
 				transition={{ duration: 0.45 }}
-				className="mb-10"
+				className="mb-8 sm:mb-11"
 			>
-				<p className="font-mono-ui mb-3 text-xs uppercase tracking-[0.16em] text-[var(--fg-muted)]">
+				<p className="font-mono-ui mb-3 text-[11px] uppercase tracking-[0.16em] text-[var(--fg-muted)] sm:text-xs">
 					01 / About
 				</p>
-				<h2 className="font-display text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-[var(--fg)] sm:text-4xl lg:text-[2.75rem]">
-					I like knowing what happens underneath.
+				<h2 className="font-display text-[clamp(1.95rem,6vw,2.9rem)] font-medium leading-[1.08] tracking-[-0.028em] text-[var(--fg)]">
+					I like knowing what happens{" "}
+					<span className="font-normal text-[var(--fg-secondary)]">
+						underneath
+					</span>
+					<span className="text-[var(--accent)]">.</span>
 				</h2>
 			</motion.div>
 
-			<div className="grid gap-6 lg:grid-cols-[1.35fr_0.65fr]">
+			<div className="grid gap-5 sm:gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)]">
 				<motion.div
 					initial={{ opacity: 0, y: 18 }}
 					whileInView={{ opacity: 1, y: 0 }}

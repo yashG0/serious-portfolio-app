@@ -19,9 +19,9 @@ export const Hero = () => {
 	return (
 		<section
 			id="home"
-			className="scroll-mt-20 border-b border-[var(--border)] py-12 sm:py-16 lg:py-24"
+			className="scroll-mt-16 border-b border-[var(--border)] px-0 py-10 sm:px-2 sm:py-16 lg:px-4 lg:py-24"
 		>
-			<div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-14">
+			<div className="grid items-center gap-9 sm:gap-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-14">
 				<div className="min-w-0 max-w-xl">
 					<motion.div
 						variants={fadeUp(0.04)}
@@ -30,7 +30,7 @@ export const Hero = () => {
 						className="mb-5 flex items-center gap-2.5"
 					>
 						<span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
-						<span className="font-mono-ui text-xs font-medium uppercase tracking-[0.14em] text-[var(--fg-muted)]">
+						<span className="font-mono-ui text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--fg-muted)] sm:text-xs">
 							Backend Developer
 						</span>
 					</motion.div>
@@ -39,16 +39,20 @@ export const Hero = () => {
 						variants={fadeUp(0.1)}
 						initial="hidden"
 						animate="visible"
-						className="font-display text-[clamp(2.55rem,9vw,4.25rem)] font-medium leading-[1.02] tracking-[-0.03em] text-[var(--fg)]"
+						className="font-display text-[clamp(2.55rem,11vw,4.5rem)] font-medium leading-[0.98] tracking-[-0.032em] text-[var(--fg)]"
 					>
-						Yash Gaurkar<span className="text-[var(--accent)]">.</span>
+						Yash{" "}
+						<span className="font-normal text-[var(--fg-secondary)]">
+							Gaurkar
+						</span>
+						<span className="text-[var(--accent)]">.</span>
 					</motion.h1>
 
 					<motion.h2
 						variants={fadeUp(0.16)}
 						initial="hidden"
 						animate="visible"
-						className="mt-5 max-w-lg text-xl font-medium leading-snug tracking-[-0.02em] text-[var(--fg)] sm:text-[1.45rem]"
+						className="mt-5 max-w-[26ch] text-[clamp(1.2rem,4.4vw,1.5rem)] font-medium leading-[1.32] tracking-[-0.022em] text-[var(--fg)]"
 					>
 						I build APIs, backend systems and developer tools.
 					</motion.h2>
@@ -57,7 +61,7 @@ export const Hero = () => {
 						variants={fadeUp(0.22)}
 						initial="hidden"
 						animate="visible"
-						className="mt-4 max-w-lg text-[0.95rem] leading-7 text-[var(--fg-muted)] sm:text-base"
+						className="mt-3.5 max-w-[50ch] text-[0.95rem] leading-[1.7] text-[var(--fg-muted)] sm:mt-4 sm:text-[1.02rem]"
 					>
 						{HERO_CONTENT}
 					</motion.p>
@@ -66,11 +70,11 @@ export const Hero = () => {
 						variants={fadeUp(0.28)}
 						initial="hidden"
 						animate="visible"
-						className="mt-8 flex flex-wrap items-center gap-3"
+						className="mt-7 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3"
 					>
 						<a
 							href="#projects"
-							className="group inline-flex items-center gap-2 rounded-lg bg-[var(--btn-bg)] px-4 py-2.5 text-sm font-medium text-[var(--btn-fg)] transition-colors hover:bg-[var(--btn-hover)]"
+							className="group col-span-2 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[var(--btn-bg)] px-4 py-2.5 text-sm font-medium text-[var(--btn-fg)] transition-colors hover:bg-[var(--btn-hover)] sm:col-auto sm:min-h-[42px]"
 						>
 							Explore all {projectCount} projects
 							<FiArrowRight
@@ -80,7 +84,7 @@ export const Hero = () => {
 						</a>
 						<a
 							href="mailto:yashgaurkar0@gmail.com"
-							className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--fg)] transition-colors hover:bg-[var(--surface-2)]"
+							className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-sm font-medium text-[var(--fg)] transition-colors hover:bg-[var(--surface-2)] sm:min-h-[42px] sm:px-4"
 						>
 							<FiMail aria-hidden="true" />
 							Get in touch
@@ -89,7 +93,7 @@ export const Hero = () => {
 							href="/resume.pdf"
 							target="_blank"
 							rel="noopener noreferrer"
-							className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-transparent px-4 py-2.5 text-sm font-medium text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface)] hover:text-[var(--fg)]"
+							className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-transparent px-3.5 py-2.5 text-sm font-medium text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface)] hover:text-[var(--fg)] sm:min-h-[42px] sm:px-4"
 						>
 							<FiFileText aria-hidden="true" />
 							Resume

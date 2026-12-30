@@ -46,12 +46,16 @@ export function Navbar() {
 	return (
 		<header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--header-bg)] backdrop-blur-md">
 			<nav
-				className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8"
+				className="mx-auto flex h-15 max-w-6xl items-center justify-between gap-2 sm:h-16"
+				style={{
+					paddingLeft: "max(1rem, env(safe-area-inset-left))",
+					paddingRight: "max(1rem, env(safe-area-inset-right))",
+				}}
 				aria-label="Main navigation"
 			>
 				<a
 					href="#home"
-					className="flex shrink-0 items-center gap-2.5 text-[var(--fg)] transition-opacity hover:opacity-80"
+					className="flex min-h-[40px] shrink-0 items-center gap-2.5 text-[var(--fg)] transition-opacity hover:opacity-80"
 					aria-label="Yash Gaurkar home"
 				>
 					<BrandMark className="h-6 w-6 shrink-0" />
@@ -60,12 +64,12 @@ export function Navbar() {
 					</span>
 				</a>
 
-				<div className="flex items-center gap-1 sm:gap-2">
+				<div className="flex items-center gap-0.5 sm:gap-1.5">
 					{links.map((link) => (
 						<a
 							key={link.href}
 							href={link.href}
-							className="rounded-md px-2 py-1.5 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--fg)] sm:px-3 sm:text-sm"
+							className="inline-flex min-h-[38px] items-center rounded-md px-2 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--fg)] sm:px-3 sm:text-sm"
 						>
 							{link.label}
 						</a>
@@ -91,7 +95,7 @@ export function Navbar() {
 									title={opt.label}
 									onClick={() => setTheme(opt.value)}
 									onKeyDown={(e) => handleThemeKeyDown(e, idx)}
-									className={`flex h-7 w-7 cursor-pointer items-center justify-center rounded-md transition-colors ${
+									className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-md transition-colors sm:h-7 sm:w-7 ${
 										active
 											? "bg-[var(--surface-2)] text-[var(--fg)]"
 											: "text-[var(--fg-muted)] hover:text-[var(--fg)]"

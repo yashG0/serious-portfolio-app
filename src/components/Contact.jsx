@@ -4,21 +4,27 @@ import { FiArrowUpRight, FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
 
 export const Contact = () => {
 	return (
-		<section id="contact" className="scroll-mt-20 py-14 sm:py-20">
+		<section
+			id="contact"
+			className="scroll-mt-16 px-0 py-12 sm:px-2 sm:py-20 lg:px-4"
+			style={{ paddingBottom: "max(3rem, env(safe-area-inset-bottom))" }}
+		>
 			<motion.div
 				initial={{ opacity: 0, y: 18 }}
 				whileInView={{ opacity: 1, y: 0 }}
 				viewport={{ once: true }}
 				transition={{ duration: 0.45 }}
-				className="mb-10"
+				className="mb-8 sm:mb-10"
 			>
-				<p className="font-mono-ui mb-3 text-xs uppercase tracking-[0.16em] text-[var(--fg-muted)]">
+				<p className="font-mono-ui mb-3 text-[11px] uppercase tracking-[0.16em] text-[var(--fg-muted)] sm:text-xs">
 					04 / Contact
 				</p>
-				<h2 className="font-display max-w-2xl text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-[var(--fg)] sm:text-4xl lg:text-[2.75rem]">
-					Let&apos;s build something useful.
+				<h2 className="font-display max-w-2xl text-[clamp(1.95rem,6vw,2.9rem)] font-medium leading-[1.08] tracking-[-0.028em] text-[var(--fg)]">
+					Let&apos;s build something{" "}
+					<span className="font-normal text-[var(--fg-secondary)]">useful</span>
+					<span className="text-[var(--accent)]">.</span>
 				</h2>
-				<p className="mt-3 max-w-xl text-[0.95rem] leading-7 text-[var(--fg-muted)]">
+				<p className="mt-3 max-w-[54ch] text-[0.95rem] leading-[1.7] text-[var(--fg-muted)] sm:text-base">
 					Open to entry-level backend roles, interesting projects, and
 					collaborations. Feel free to send an email.
 				</p>

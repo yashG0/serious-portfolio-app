@@ -17,7 +17,7 @@ function ProjectLinks({ project }) {
 					target="_blank"
 					rel="noopener noreferrer"
 					aria-label={`Visit the live ${title} website`}
-					className="inline-flex items-center gap-1.5 rounded-md bg-[var(--btn-bg)] px-3 py-1.5 text-xs font-medium text-[var(--btn-fg)] transition-colors hover:bg-[var(--btn-hover)]"
+					className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-[var(--btn-bg)] px-3.5 py-2 text-xs font-medium text-[var(--btn-fg)] transition-colors hover:bg-[var(--btn-hover)] sm:min-h-[34px] sm:px-3 sm:py-1.5"
 				>
 					Live site
 					<FiArrowUpRight aria-hidden="true" />
@@ -29,7 +29,7 @@ function ProjectLinks({ project }) {
 					target="_blank"
 					rel="noopener noreferrer"
 					aria-label={`View ${title} source code on GitHub`}
-					className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--fg)] transition-colors hover:bg-[var(--surface-2)]"
+					className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2 text-xs font-medium text-[var(--fg)] transition-colors hover:bg-[var(--surface-2)] sm:min-h-[34px] sm:px-3 sm:py-1.5"
 				>
 					<FiGithub aria-hidden="true" />
 					Source
@@ -60,23 +60,25 @@ export const Project = () => {
 	return (
 		<section
 			id="projects"
-			className="scroll-mt-20 border-b border-[var(--border)] py-14 sm:py-20"
+			className="scroll-mt-16 border-b border-[var(--border)] px-0 py-12 sm:px-2 sm:py-20 lg:px-4"
 		>
 			<motion.div
 				initial={{ opacity: 0, y: 18 }}
 				whileInView={{ opacity: 1, y: 0 }}
 				viewport={{ once: true }}
 				transition={{ duration: 0.45 }}
-				className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
+				className="mb-8 flex flex-col gap-3 sm:mb-11 sm:flex-row sm:items-end sm:justify-between"
 			>
 				<div>
-					<p className="font-mono-ui mb-3 text-xs uppercase tracking-[0.16em] text-[var(--fg-muted)]">
+					<p className="font-mono-ui mb-3 text-[11px] uppercase tracking-[0.16em] text-[var(--fg-muted)] sm:text-xs">
 						03 / Projects
 					</p>
-					<h2 className="font-display text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-[var(--fg)] sm:text-4xl lg:text-[2.75rem]">
-						Selected work.
+					<h2 className="font-display text-[clamp(1.95rem,6vw,2.9rem)] font-medium leading-[1.08] tracking-[-0.028em] text-[var(--fg)]">
+						Selected{" "}
+						<span className="font-normal text-[var(--fg-secondary)]">work</span>
+						<span className="text-[var(--accent)]">.</span>
 					</h2>
-					<p className="mt-3 max-w-xl text-[0.95rem] leading-7 text-[var(--fg-muted)]">
+					<p className="mt-3 max-w-[54ch] text-[0.95rem] leading-[1.7] text-[var(--fg-muted)] sm:text-base">
 						Backend platforms, APIs, and desktop tools built to solve
 						practical problems.
 					</p>
