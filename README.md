@@ -6,16 +6,16 @@ The portfolio uses a dark editorial visual system with a consistent emerald acce
 
 ## Live Website
 
-[Visit the Portfolio](https://serious-portfolio-app.vercel.app/)
+[Visit the Portfolio](https://portfolio.yashgaurkar.me/)
 
 ## Overview
 
-This portfolio represents my current work as a Full-Stack Developer with a strong interest in backend engineering.
+This portfolio represents my current work as a Backend Developer working mainly with Python.
 
 It highlights:
 
 - Software projects I've built
-- Backend and full-stack development experience
+- Backend development, APIs, databases, and developer tools
 - Technical skills and tools
 - Academic background
 - Contact and social profiles
@@ -71,15 +71,23 @@ A platform for developers to showcase their work, explore projects, and share wh
 
 [Live site](https://devshow.yashgaurkar.me) · [GitHub](https://github.com/yashG0/Devshow-application)
 
-**Technologies:** React, JavaScript
+**Technologies:** Python, FastAPI, PostgreSQL, React
 
-### Ledger — Full-Stack Job Application Tracker
+### Ledger — Job Application Tracker
 
-A full-stack job search tracker for keeping applications, hiring stages, and progress in one quiet, organized workspace.
+A job application tracker with authentication, user data isolation, and application history across hiring stages.
 
 [Live site](https://jobtracker.yashgaurkar.me/) · [GitHub](https://github.com/yashG0/full-stack-job-application-tracker)
 
-**Technologies:** Django, Django REST Framework, React, PostgreSQL
+**Technologies:** Django REST Framework, PostgreSQL, React
+
+### JsonLens
+
+A native Linux JSON viewer with tree view, search, and JSONPath queries.
+
+[Live site](https://jsonlens.yashgaurkar.me) · [GitHub](https://github.com/yashG0/jsonlens)
+
+**Technologies:** Rust, GTK4, Libadwaita
 
 ### Resonance
 

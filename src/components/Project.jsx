@@ -14,19 +14,19 @@ export const Project = () => {
 					transition={{ duration: 0.6 }}
 					className="mb-8 sm:mb-14"
 				>
-					<p className="mb-3 text-[11px] font-medium uppercase tracking-[0.22em] text-neutral-500">
+					<p className="mb-3 text-[11px] font-medium uppercase tracking-[0.22em] text-neutral-400">
 						03 / Projects
 					</p>
 
 					<h2 className="text-4xl font-light leading-[1.08] tracking-[-0.045em] sm:text-5xl">
-						Things I've{" "}
-						<span className="text-neutral-500">built.</span>
+						Things I&apos;ve{" "}
+						<span className="text-neutral-400">built.</span>
 					</h2>
 
 					<p className="mt-4 max-w-xl text-[0.95rem] leading-7 text-neutral-400">
 						A selection of applications and tools I&apos;ve built
-						while exploring backend systems, web development, and
-						automation.
+						while exploring backend systems, APIs, and developer
+						tools.
 					</p>
 				</motion.div>
 
@@ -47,7 +47,7 @@ export const Project = () => {
 							<div className="grid grid-cols-[minmax(0,1fr)_76px] items-start gap-x-3 gap-y-4 min-[380px]:grid-cols-[minmax(0,1fr)_92px] sm:grid-cols-1 sm:gap-7 md:grid-cols-[48px_1fr_240px] lg:grid-cols-[80px_1fr_280px] md:items-center">
 								{/* NUMBER */}
 								<div className="hidden md:block">
-									<span className="text-sm tracking-widest text-neutral-600">
+									<span className="text-sm tracking-widest text-neutral-400">
 										{String(index + 1).padStart(2, "0")}
 									</span>
 								</div>
@@ -55,7 +55,7 @@ export const Project = () => {
 								{/* PROJECT INFO */}
 								<div>
 									<div className="mb-2 flex items-center gap-3">
-										<span className="text-xs text-neutral-600 md:hidden">
+										<span className="text-xs text-neutral-400 md:hidden">
 											{String(index + 1).padStart(2, "0")}
 										</span>
 
@@ -69,13 +69,22 @@ export const Project = () => {
 										{project.description}
 									</p>
 
+									{project.keyDecision && (
+										<p className="mb-3 max-w-2xl border-l-2 border-emerald-400/50 pl-3 text-[0.825rem] leading-6 text-neutral-300 sm:mb-4 sm:text-[0.875rem]">
+											<span className="font-medium text-neutral-200">
+												Key decision:
+											</span>{" "}
+											{project.keyDecision}
+										</p>
+									)}
+
 									{/* TECHNOLOGIES */}
 									<div className="flex flex-wrap gap-2">
 										{project.technologies.map(
 											(technology) => (
 												<span
 													key={technology}
-													className="rounded-full border border-neutral-800 px-2.5 py-1 text-[11px] text-neutral-500 transition-colors duration-300 group-hover:border-neutral-700 group-hover:text-neutral-400"
+													className="rounded-full border border-neutral-800 px-2.5 py-1 text-[11px] text-neutral-400 transition-colors duration-300 group-hover:border-neutral-700 group-hover:text-neutral-300"
 												>
 													{technology}
 												</span>
@@ -91,9 +100,9 @@ export const Project = () => {
 												target="_blank"
 												rel="noopener noreferrer"
 												aria-label={`Visit the live ${project.title} website`}
-												className="inline-flex items-center gap-2 text-xs font-medium text-neutral-300 transition-colors hover:text-white"
+												className="inline-flex items-center gap-2 text-xs font-medium text-neutral-200 transition-colors hover:text-white"
 											>
-												<FiExternalLink className="text-neutral-500" />
+												<FiExternalLink className="text-neutral-400" aria-hidden="true" />
 												Live site
 											</a>
 										)}
@@ -103,9 +112,9 @@ export const Project = () => {
 												target="_blank"
 												rel="noopener noreferrer"
 												aria-label={`View ${project.title} source code on GitHub`}
-												className="inline-flex items-center gap-2 text-xs font-medium text-neutral-400 transition-colors hover:text-white"
+												className="inline-flex items-center gap-2 text-xs font-medium text-neutral-300 transition-colors hover:text-white"
 											>
-												<FiGithub className="text-neutral-500" />
+												<FiGithub className="text-neutral-400" aria-hidden="true" />
 												Source
 											</a>
 										)}
@@ -127,7 +136,7 @@ export const Project = () => {
 											aria-label={`${project.title} preview`}
 											className="flex h-full items-center justify-center bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-neutral-800 via-neutral-950 to-black"
 										>
-											<span className="font-mono text-6xl font-light tracking-[-0.12em] text-neutral-600 transition-colors duration-500 group-hover:text-neutral-300">
+											<span className="font-mono text-6xl font-light tracking-[-0.12em] text-neutral-400 transition-colors duration-500 group-hover:text-neutral-200">
 												{project.monogram}
 											</span>
 										</div>

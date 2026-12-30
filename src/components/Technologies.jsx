@@ -71,13 +71,13 @@ export const Technologies = () => {
 					transition={{ duration: 0.6 }}
 					className="mb-8 sm:mb-14"
 				>
-					<p className="mb-3 text-[11px] font-medium uppercase tracking-[0.22em] text-neutral-500">
+					<p className="mb-3 text-[11px] font-medium uppercase tracking-[0.22em] text-neutral-400">
 						02 / Skills
 					</p>
 
 					<h2 className="text-4xl font-light leading-[1.08] tracking-[-0.045em] sm:text-5xl lg:text-6xl">
 						Tools I use to{" "}
-						<span className="text-neutral-500">build.</span>
+						<span className="text-neutral-400">build.</span>
 					</h2>
 
 					<p className="mt-5 max-w-2xl text-[0.95rem] leading-7 text-neutral-400">
@@ -113,7 +113,7 @@ export const Technologies = () => {
 									</p>
 								</div>
 
-								<span className="text-sm text-neutral-700">
+								<span className="text-sm text-neutral-400">
 									0{categoryIndex + 1}
 								</span>
 							</div>

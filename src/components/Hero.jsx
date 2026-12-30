@@ -1,6 +1,10 @@
 import { motion } from "framer-motion";
-import { FiArrowRight, FiArrowUpRight, FiMail } from "react-icons/fi";
-import resonancePreview from "../../assets/projects/resonance-pic-1.webp";
+import { FiArrowRight, FiArrowUpRight, FiFileText, FiMail } from "react-icons/fi";
+import { HERO_CONTENT, PROJECTS } from "../../constants/index.js";
+
+const featuredProject = PROJECTS[0];
+const projectCount = PROJECTS.length;
+const paddedProjectCount = String(projectCount).padStart(2, "0");
 
 const fadeUp = (delay = 0) => ({
 	hidden: { opacity: 0, y: 18 },
@@ -23,8 +27,8 @@ export const Hero = () => {
 						className="mb-7 flex items-center gap-3"
 					>
 						<span className="h-px w-8 bg-emerald-400/80" />
-						<span className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-400 sm:text-[11px]">
-							Full-stack developer · Backend
+						<span className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-300 sm:text-[11px]">
+							Backend Developer
 						</span>
 					</motion.div>
 
@@ -43,7 +47,7 @@ export const Hero = () => {
 						animate="visible"
 						className="mt-6 max-w-md text-[1.35rem] font-normal leading-snug tracking-[-0.035em] text-neutral-100 sm:text-[1.65rem]"
 					>
-						I build developer tools and useful software.
+						I build APIs, backend systems and developer tools.
 					</motion.h2>
 
 					<motion.p
@@ -52,7 +56,7 @@ export const Hero = () => {
 						animate="visible"
 						className="mt-4 max-w-md text-[0.925rem] leading-7 text-neutral-400 sm:text-base"
 					>
-						From backend systems and APIs to desktop clients, I build software around practical problems.
+						{HERO_CONTENT}
 					</motion.p>
 
 					<motion.div
@@ -65,15 +69,24 @@ export const Hero = () => {
 							href="#projects"
 							className="group inline-flex items-center gap-2 rounded-full bg-neutral-100 px-5 py-3 text-sm font-medium text-neutral-950 transition-colors hover:bg-white"
 						>
-							Explore all 4 projects
+							Explore all {projectCount} projects
 							<FiArrowRight className="transition-transform group-hover:translate-x-0.5" />
 						</a>
 						<a
 							href="mailto:yashgaurkar0@gmail.com"
 							className="inline-flex items-center gap-2 rounded-full border border-neutral-800 px-5 py-3 text-sm text-neutral-300 transition-colors hover:border-neutral-600 hover:bg-neutral-900"
 						>
-							<FiMail />
+							<FiMail aria-hidden="true" />
 							Get in touch
+						</a>
+						<a
+							href="/resume.pdf"
+							target="_blank"
+							rel="noopener noreferrer"
+							className="inline-flex items-center gap-2 rounded-full border border-neutral-800 px-5 py-3 text-sm text-neutral-300 transition-colors hover:border-neutral-600 hover:bg-neutral-900"
+						>
+							<FiFileText aria-hidden="true" />
+							Resume
 						</a>
 					</motion.div>
 
@@ -81,12 +94,12 @@ export const Hero = () => {
 						variants={fadeUp(0.44)}
 						initial="hidden"
 						animate="visible"
-						className="mt-9 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-neutral-500"
+						className="mt-9 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-neutral-400"
 					>
 						<span>Nagpur, India</span>
-						<span aria-hidden="true" className="text-neutral-700">/</span>
+						<span aria-hidden="true" className="text-neutral-600">/</span>
 						<span>Backend systems</span>
-						<span aria-hidden="true" className="text-neutral-700">/</span>
+						<span aria-hidden="true" className="text-neutral-600">/</span>
 						<span>APIs &amp; developer tools</span>
 					</motion.div>
 				</div>
@@ -102,16 +115,16 @@ export const Hero = () => {
 							<span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
 							Featured project
 						</p>
-						<p className="font-mono text-[10px] tracking-[0.12em] text-neutral-500">
-							01 <span className="text-neutral-700">/</span> 04
+						<p className="font-mono text-[10px] tracking-[0.12em] text-neutral-400">
+							01 <span aria-hidden="true" className="text-neutral-600">/</span> {paddedProjectCount}
 						</p>
 					</div>
 					<div aria-hidden="true" className="pointer-events-none absolute -inset-5 z-0 rounded-[2rem] bg-emerald-400/[0.045] blur-2xl sm:-inset-8" />
 					<a
-						href="https://github.com/yashG0/resonance-api-testing-platform"
+						href={featuredProject.live || featuredProject.github}
 						target="_blank"
 						rel="noopener noreferrer"
-						aria-label="Featured project: Resonance API testing platform, one of four projects. View its GitHub repository."
+						aria-label={`Featured project: ${featuredProject.title}, 1 of ${projectCount} projects. Visit the live site.`}
 						className="group relative z-10 block overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0c0d0f]/95 shadow-[0_32px_100px_-48px_rgba(0,0,0,0.95)] ring-1 ring-white/[0.04] transition-all duration-300 hover:border-emerald-300/30 hover:shadow-[0_36px_110px_-48px_rgba(16,185,129,0.22)]"
 					>
 						<div className="hidden h-12 items-center justify-between border-b border-white/[0.06] bg-white/[0.02] px-4 sm:flex">
@@ -121,38 +134,38 @@ export const Hero = () => {
 								<span className="h-2 w-2 rounded-full bg-neutral-700" />
 							</div>
 							<span className="min-w-0 flex-1 truncate text-center font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
-								Resonance <span className="text-neutral-700">/</span> Desktop client
+								{featuredProject.title} <span aria-hidden="true" className="text-neutral-600">/</span> Web platform
 							</span>
-							<span className="flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/15 bg-emerald-400/[0.04] px-2.5 py-1 text-[8px] font-medium uppercase tracking-[0.12em] text-emerald-300/80">
+							<span className="flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/[0.06] px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-emerald-300">
 								<span className="h-1 w-1 rounded-full bg-emerald-400" />
-								Offline-first
+								Live
 							</span>
 						</div>
 						<div className="bg-[#08090a] p-1.5 sm:p-2.5">
 							<img
-								src={resonancePreview}
-								alt="Resonance desktop API testing client interface"
-								width="1400"
-								height="764"
+								src={featuredProject.image}
+								alt={`${featuredProject.title} developer showcase platform interface`}
+								width="1200"
+								height="604"
 								fetchPriority="high"
 								decoding="async"
-								className="aspect-[1.83/1] w-full rounded-lg border border-white/[0.06] object-contain object-center transition-transform duration-700 group-hover:scale-[1.005] sm:rounded-xl"
+								className="aspect-[1200/604] w-full rounded-lg border border-white/[0.06] object-cover object-top transition-transform duration-700 group-hover:scale-[1.005] sm:rounded-xl"
 							/>
 						</div>
 						<div className="flex items-center justify-between gap-4 border-t border-white/[0.06] bg-linear-to-r from-white/[0.035] to-transparent px-4 py-3.5 sm:px-5">
-							<div>
-								<p className="text-sm font-medium tracking-[-0.02em] text-neutral-100">Resonance</p>
-								<p className="mt-1 text-[11px] text-neutral-500 sm:text-xs">
-									Rust · Slint · SQLite
+							<div className="min-w-0">
+								<p className="text-sm font-medium tracking-[-0.02em] text-neutral-100">{featuredProject.title}</p>
+								<p className="mt-1 truncate text-[11px] text-neutral-400 sm:text-xs">
+									{featuredProject.technologies.join(" · ")}
 								</p>
 							</div>
-							<span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] px-3 py-2 text-[11px] font-medium text-neutral-300 transition-all group-hover:border-emerald-300/25 group-hover:bg-emerald-300/[0.06] group-hover:text-white">
-								Source <FiArrowUpRight className="text-emerald-300" />
+							<span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/[0.12] px-3 py-2 text-[11px] font-medium text-neutral-200 transition-all group-hover:border-emerald-300/25 group-hover:bg-emerald-300/[0.06] group-hover:text-white">
+								Live site <FiArrowUpRight className="text-emerald-300" aria-hidden="true" />
 							</span>
 						</div>
 					</a>
-					<a href="#projects" className="group relative z-10 mt-3 flex items-center justify-end gap-2 text-[10px] font-medium uppercase tracking-[0.15em] text-neutral-500 transition-colors hover:text-white">
-						View all projects <FiArrowUpRight className="text-emerald-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+					<a href="#projects" className="group relative z-10 mt-3 flex items-center justify-end gap-2 text-[10px] font-medium uppercase tracking-[0.15em] text-neutral-400 transition-colors hover:text-white">
+						View all {projectCount} projects <FiArrowUpRight className="text-emerald-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
 					</a>
 				</motion.div>
 			</div>

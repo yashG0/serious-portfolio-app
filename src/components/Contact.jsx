@@ -20,19 +20,19 @@ export const Contact = () => {
 					transition={{ duration: 0.6 }}
 					className="mb-8 sm:mb-16"
 				>
-					<p className="mb-4 text-[11px] font-medium uppercase tracking-[0.22em] text-neutral-500">
+					<p className="mb-4 text-[11px] font-medium uppercase tracking-[0.22em] text-neutral-400">
 						04 / Contact
 					</p>
 
 					<h2 className="max-w-3xl text-4xl font-light leading-[1.08] tracking-[-0.045em] sm:text-5xl lg:text-6xl">
-						Let's build something{" "}
-						<span className="text-neutral-500">useful.</span>
+						Let&apos;s build something{" "}
+						<span className="text-neutral-400">useful.</span>
 					</h2>
 
 					<p className="mt-6 max-w-xl text-[0.95rem] leading-7 text-neutral-400">
 						Have an idea, project, or opportunity worth discussing?
-						Feel free to reach out. I'm always interested in building
-						interesting software.
+						Feel free to reach out. I&apos;m always interested in
+						building interesting software.
 					</p>
 				</motion.div>
 
@@ -50,17 +50,17 @@ export const Contact = () => {
 					>
 						<div className="mb-6 flex items-center justify-between sm:mb-10">
 							<div className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-800">
-								<FiMail className="text-neutral-400" />
+								<FiMail className="text-neutral-400" aria-hidden="true" />
 							</div>
 
-							<FiArrowUpRight className="text-neutral-600 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-neutral-300" />
+							<FiArrowUpRight className="text-neutral-400 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-neutral-200" aria-hidden="true" />
 						</div>
 
-						<p className="mb-2 text-xs uppercase tracking-[0.2em] text-neutral-600">
+						<p className="mb-2 text-xs uppercase tracking-[0.2em] text-neutral-400">
 							Email
 						</p>
 
-						<p className="break-all text-sm text-neutral-300 sm:text-base">
+						<p className="break-all text-sm text-neutral-200 sm:text-base">
 							{CONTACT.email}
 						</p>
 					</motion.a>
@@ -77,11 +77,11 @@ export const Contact = () => {
 							<span className="h-2 w-2 rounded-full bg-emerald-400" />
 						</div>
 
-						<p className="mb-2 text-xs uppercase tracking-[0.2em] text-neutral-600">
+						<p className="mb-2 text-xs uppercase tracking-[0.2em] text-neutral-400">
 							Based in
 						</p>
 
-						<p className="text-base text-neutral-300">
+						<p className="text-base text-neutral-200">
 							{CONTACT.address}
 						</p>
 					</motion.div>
@@ -99,30 +99,30 @@ export const Contact = () => {
 						href="https://github.com/yashG0"
 						target="_blank"
 						rel="noopener noreferrer"
-						className="group flex items-center gap-2 text-sm text-neutral-500 transition-colors hover:text-neutral-200"
+						className="group flex items-center gap-2 text-sm text-neutral-400 transition-colors hover:text-neutral-100"
 					>
-						<FiGithub />
+						<FiGithub aria-hidden="true" />
 						GitHub
-						<FiArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+						<FiArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
 					</a>
 
 					<a
-						href="https://www.linkedin.com/in/yash-gaurkar-a897b3228/"
+						href="https://www.linkedin.com/in/yashg0/"
 						target="_blank"
 						rel="noopener noreferrer"
-						className="group flex items-center gap-2 text-sm text-neutral-500 transition-colors hover:text-neutral-200"
+						className="group flex items-center gap-2 text-sm text-neutral-400 transition-colors hover:text-neutral-100"
 					>
-						<FiLinkedin />
+						<FiLinkedin aria-hidden="true" />
 						LinkedIn
-						<FiArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+						<FiArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
 					</a>
 				</motion.div>
 
 				{/* FOOTER */}
-				<div className="mt-10 flex flex-col gap-2 border-t border-neutral-900 pt-5 text-[11px] text-neutral-600 sm:mt-20 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-6">
+				<div className="mt-10 flex flex-col gap-2 border-t border-neutral-900 pt-5 text-[11px] text-neutral-400 sm:mt-20 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-6">
 					<span>© {new Date().getFullYear()} Yash Gaurkar</span>
 
-					<span>Built with React, Tailwind CSS & Framer Motion</span>
+					<span>Built with React, Tailwind CSS &amp; Framer Motion</span>
 				</div>
 			</div>
 		</section>

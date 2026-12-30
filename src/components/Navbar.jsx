@@ -33,13 +33,13 @@ export function Navbar() {
 
 			<div className="flex items-center gap-1.5 sm:gap-2">
 				<div className="hidden items-center gap-1 border-r border-neutral-800 pr-2 sm:flex lg:gap-1.5 lg:pr-3">
-					<a href="https://www.linkedin.com/in/yash-gaurkar-a897b3228/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="flex h-8 w-8 items-center justify-center rounded-full text-neutral-500 transition-colors hover:bg-neutral-800 hover:text-white">
+					<a href="https://www.linkedin.com/in/yashg0/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-neutral-800 hover:text-white">
 						<FaLinkedinIn className="text-sm" />
 					</a>
-					<a href="https://github.com/yashG0" target="_blank" rel="noreferrer" aria-label="GitHub" className="flex h-8 w-8 items-center justify-center rounded-full text-neutral-500 transition-colors hover:bg-neutral-800 hover:text-white">
+					<a href="https://github.com/yashG0" target="_blank" rel="noreferrer" aria-label="GitHub" className="flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-neutral-800 hover:text-white">
 						<FaGithub className="text-sm" />
 					</a>
-					<a href="https://www.hackerrank.com/profile/yashgaurkar0" target="_blank" rel="noreferrer" aria-label="HackerRank" className="flex h-8 w-8 items-center justify-center rounded-full text-neutral-500 transition-colors hover:bg-neutral-800 hover:text-white">
+					<a href="https://www.hackerrank.com/profile/yashgaurkar0" target="_blank" rel="noreferrer" aria-label="HackerRank" className="flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-neutral-800 hover:text-white">
 						<FaHackerrank className="text-sm" />
 					</a>
 				</div>

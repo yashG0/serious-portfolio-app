@@ -24,13 +24,22 @@ function App() {
 					</div>
 				</div>
 
+				<a
+					href="#home"
+					className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-emerald-300 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-emerald-950"
+				>
+					Skip to main content
+				</a>
+
 				<div className="container mx-auto w-full px-3 sm:px-5 lg:px-8">
 					<Navbar />
-					<Hero />
-					<About />
-					<Technologies />
-					<Project />
-					<Contact />
+					<main>
+						<Hero />
+						<About />
+						<Technologies />
+						<Project />
+						<Contact />
+					</main>
 				</div>
 			</div>
 		</MotionConfig>
