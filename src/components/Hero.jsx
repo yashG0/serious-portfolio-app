@@ -7,74 +7,80 @@ const projectCount = PROJECTS.length;
 const paddedProjectCount = String(projectCount).padStart(2, "0");
 
 const fadeUp = (delay = 0) => ({
-	hidden: { opacity: 0, y: 18 },
+	hidden: { opacity: 0, y: 14 },
 	visible: {
 		opacity: 1,
 		y: 0,
-		transition: { duration: 0.55, delay, ease: "easeOut" },
+		transition: { duration: 0.45, delay, ease: "easeOut" },
 	},
 });
 
 export const Hero = () => {
 	return (
-		<section id="home" className="relative scroll-mt-20 border-b border-neutral-900">
-			<div className="mx-auto grid min-h-[calc(100svh-64px)] max-w-6xl items-center gap-7 px-3 py-8 sm:min-h-[calc(100svh-88px)] sm:gap-10 sm:px-6 sm:py-16 lg:grid-cols-[1fr_0.92fr] lg:gap-14 lg:px-8">
-				<div className="relative max-w-xl">
+		<section
+			id="home"
+			className="scroll-mt-20 border-b border-[var(--border)] py-12 sm:py-16 lg:py-24"
+		>
+			<div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-14">
+				<div className="min-w-0 max-w-xl">
 					<motion.div
-						variants={fadeUp(0.05)}
+						variants={fadeUp(0.04)}
 						initial="hidden"
 						animate="visible"
-						className="mb-7 flex items-center gap-3"
+						className="mb-5 flex items-center gap-2.5"
 					>
-						<span className="h-px w-8 bg-emerald-400/80" />
-						<span className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-300 sm:text-[11px]">
+						<span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
+						<span className="font-mono-ui text-xs font-medium uppercase tracking-[0.14em] text-[var(--fg-muted)]">
 							Backend Developer
 						</span>
 					</motion.div>
 
 					<motion.h1
-						variants={fadeUp(0.12)}
+						variants={fadeUp(0.1)}
 						initial="hidden"
 						animate="visible"
-						className="text-[clamp(2.6rem,11vw,4rem)] font-light leading-none tracking-[-0.065em] text-neutral-100 sm:whitespace-nowrap sm:text-6xl lg:text-[3.65rem] xl:text-[4rem]"
+						className="font-display text-[clamp(2.55rem,9vw,4.25rem)] font-medium leading-[1.02] tracking-[-0.03em] text-[var(--fg)]"
 					>
-						Yash <span className="text-neutral-400">Gaurkar</span><span className="text-emerald-400">.</span>
+						Yash Gaurkar<span className="text-[var(--accent)]">.</span>
 					</motion.h1>
 
 					<motion.h2
-						variants={fadeUp(0.2)}
+						variants={fadeUp(0.16)}
 						initial="hidden"
 						animate="visible"
-						className="mt-6 max-w-md text-[1.35rem] font-normal leading-snug tracking-[-0.035em] text-neutral-100 sm:text-[1.65rem]"
+						className="mt-5 max-w-lg text-xl font-medium leading-snug tracking-[-0.02em] text-[var(--fg)] sm:text-[1.45rem]"
 					>
 						I build APIs, backend systems and developer tools.
 					</motion.h2>
 
 					<motion.p
-						variants={fadeUp(0.28)}
+						variants={fadeUp(0.22)}
 						initial="hidden"
 						animate="visible"
-						className="mt-4 max-w-md text-[0.925rem] leading-7 text-neutral-400 sm:text-base"
+						className="mt-4 max-w-lg text-[0.95rem] leading-7 text-[var(--fg-muted)] sm:text-base"
 					>
 						{HERO_CONTENT}
 					</motion.p>
 
 					<motion.div
-						variants={fadeUp(0.36)}
+						variants={fadeUp(0.28)}
 						initial="hidden"
 						animate="visible"
 						className="mt-8 flex flex-wrap items-center gap-3"
 					>
 						<a
 							href="#projects"
-							className="group inline-flex items-center gap-2 rounded-full bg-neutral-100 px-5 py-3 text-sm font-medium text-neutral-950 transition-colors hover:bg-white"
+							className="group inline-flex items-center gap-2 rounded-lg bg-[var(--btn-bg)] px-4 py-2.5 text-sm font-medium text-[var(--btn-fg)] transition-colors hover:bg-[var(--btn-hover)]"
 						>
 							Explore all {projectCount} projects
-							<FiArrowRight className="transition-transform group-hover:translate-x-0.5" />
+							<FiArrowRight
+								className="transition-transform group-hover:translate-x-0.5"
+								aria-hidden="true"
+							/>
 						</a>
 						<a
 							href="mailto:yashgaurkar0@gmail.com"
-							className="inline-flex items-center gap-2 rounded-full border border-neutral-800 px-5 py-3 text-sm text-neutral-300 transition-colors hover:border-neutral-600 hover:bg-neutral-900"
+							className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--fg)] transition-colors hover:bg-[var(--surface-2)]"
 						>
 							<FiMail aria-hidden="true" />
 							Get in touch
@@ -83,7 +89,7 @@ export const Hero = () => {
 							href="/resume.pdf"
 							target="_blank"
 							rel="noopener noreferrer"
-							className="inline-flex items-center gap-2 rounded-full border border-neutral-800 px-5 py-3 text-sm text-neutral-300 transition-colors hover:border-neutral-600 hover:bg-neutral-900"
+							className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-transparent px-4 py-2.5 text-sm font-medium text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface)] hover:text-[var(--fg)]"
 						>
 							<FiFileText aria-hidden="true" />
 							Resume
@@ -91,57 +97,56 @@ export const Hero = () => {
 					</motion.div>
 
 					<motion.div
-						variants={fadeUp(0.44)}
+						variants={fadeUp(0.34)}
 						initial="hidden"
 						animate="visible"
-						className="mt-9 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-neutral-400"
+						className="font-mono-ui mt-8 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-[var(--fg-muted)]"
 					>
 						<span>Nagpur, India</span>
-						<span aria-hidden="true" className="text-neutral-600">/</span>
-						<span>Backend systems</span>
-						<span aria-hidden="true" className="text-neutral-600">/</span>
-						<span>APIs &amp; developer tools</span>
+						<span aria-hidden="true" className="text-[var(--border-strong)]">
+							/
+						</span>
+						<span>Python · Go</span>
+						<span aria-hidden="true" className="text-[var(--border-strong)]">
+							/
+						</span>
+						<span>PostgreSQL</span>
 					</motion.div>
 				</div>
 
 				<motion.div
-					initial={{ opacity: 0, x: 18 }}
-					animate={{ opacity: 1, x: 0 }}
-					transition={{ duration: 0.65, delay: 0.18, ease: "easeOut" }}
-					className="relative isolate mx-auto w-full max-w-lg lg:justify-self-end"
+					initial={{ opacity: 0, y: 16 }}
+					animate={{ opacity: 1, y: 0 }}
+					transition={{ duration: 0.5, delay: 0.14, ease: "easeOut" }}
+					className="w-full min-w-0"
 				>
-					<div className="relative z-10 mb-3 flex items-center justify-between px-1">
-						<p className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.18em] text-neutral-300 sm:text-[11px]">
-							<span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+					<div className="mb-2.5 flex items-center justify-between gap-2 px-0.5">
+						<p className="font-mono-ui flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--fg-muted)]">
 							Featured project
 						</p>
-						<p className="font-mono text-[10px] tracking-[0.12em] text-neutral-400">
-							01 <span aria-hidden="true" className="text-neutral-600">/</span> {paddedProjectCount}
+						<p className="font-mono-ui shrink-0 text-[11px] text-[var(--fg-muted)]">
+							01 / {paddedProjectCount}
 						</p>
 					</div>
-					<div aria-hidden="true" className="pointer-events-none absolute -inset-5 z-0 rounded-[2rem] bg-emerald-400/[0.045] blur-2xl sm:-inset-8" />
+
 					<a
 						href={featuredProject.live || featuredProject.github}
 						target="_blank"
 						rel="noopener noreferrer"
 						aria-label={`Featured project: ${featuredProject.title}, 1 of ${projectCount} projects. Visit the live site.`}
-						className="group relative z-10 block overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0c0d0f]/95 shadow-[0_32px_100px_-48px_rgba(0,0,0,0.95)] ring-1 ring-white/[0.04] transition-all duration-300 hover:border-emerald-300/30 hover:shadow-[0_36px_110px_-48px_rgba(16,185,129,0.22)]"
+						className="group block w-full overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] shadow-[var(--shadow-card)] transition-colors hover:border-[var(--accent)]"
 					>
-						<div className="hidden h-12 items-center justify-between border-b border-white/[0.06] bg-white/[0.02] px-4 sm:flex">
-							<div className="flex items-center gap-1.5" aria-hidden="true">
-								<span className="h-2 w-2 rounded-full bg-neutral-700" />
-								<span className="h-2 w-2 rounded-full bg-neutral-700" />
-								<span className="h-2 w-2 rounded-full bg-neutral-700" />
-							</div>
-							<span className="min-w-0 flex-1 truncate text-center font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
-								{featuredProject.title} <span aria-hidden="true" className="text-neutral-600">/</span> Web platform
+						<div className="flex items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2.5">
+							<span className="font-mono-ui min-w-0 truncate text-[11px] text-[var(--fg-muted)]">
+								{featuredProject.title} — {featuredProject.kind}
 							</span>
-							<span className="flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/[0.06] px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-emerald-300">
-								<span className="h-1 w-1 rounded-full bg-emerald-400" />
+							<span className="font-mono-ui inline-flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-[var(--accent)]">
+								<span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
 								Live
 							</span>
 						</div>
-						<div className="bg-[#08090a] p-1.5 sm:p-2.5">
+
+						<div className="overflow-hidden bg-[#0c0d0f]">
 							<img
 								src={featuredProject.image}
 								alt={`${featuredProject.title} developer showcase platform interface`}
@@ -149,23 +154,24 @@ export const Hero = () => {
 								height="604"
 								fetchPriority="high"
 								decoding="async"
-								className="aspect-[1200/604] w-full rounded-lg border border-white/[0.06] object-cover object-top transition-transform duration-700 group-hover:scale-[1.005] sm:rounded-xl"
+								className="aspect-[1200/604] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
 							/>
 						</div>
-						<div className="flex items-center justify-between gap-4 border-t border-white/[0.06] bg-linear-to-r from-white/[0.035] to-transparent px-4 py-3.5 sm:px-5">
+
+						<div className="flex items-center justify-between gap-4 border-t border-[var(--border)] px-4 py-3.5">
 							<div className="min-w-0">
-								<p className="text-sm font-medium tracking-[-0.02em] text-neutral-100">{featuredProject.title}</p>
-								<p className="mt-1 truncate text-[11px] text-neutral-400 sm:text-xs">
+								<p className="text-sm font-semibold tracking-[-0.015em] text-[var(--fg)]">
+									{featuredProject.title}
+								</p>
+								<p className="font-mono-ui mt-0.5 truncate text-[11px] text-[var(--fg-muted)]">
 									{featuredProject.technologies.join(" · ")}
 								</p>
 							</div>
-							<span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/[0.12] px-3 py-2 text-[11px] font-medium text-neutral-200 transition-all group-hover:border-emerald-300/25 group-hover:bg-emerald-300/[0.06] group-hover:text-white">
-								Live site <FiArrowUpRight className="text-emerald-300" aria-hidden="true" />
+							<span className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--border)] px-2.5 py-1.5 text-xs font-medium text-[var(--fg)] transition-colors group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]">
+								Visit
+								<FiArrowUpRight aria-hidden="true" />
 							</span>
 						</div>
-					</a>
-					<a href="#projects" className="group relative z-10 mt-3 flex items-center justify-end gap-2 text-[10px] font-medium uppercase tracking-[0.15em] text-neutral-400 transition-colors hover:text-white">
-						View all {projectCount} projects <FiArrowUpRight className="text-emerald-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
 					</a>
 				</motion.div>
 			</div>

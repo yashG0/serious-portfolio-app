@@ -1,6 +1,6 @@
 import devShowPreview from "../assets/projects/devshow-pic.webp";
 import ledgerPreview from "../assets/projects/ledger-job-application-tracker.webp";
-import jsonLensPreview from "../assets/projects/jsonlens-pic.webp";
+import chalkboardPreview from "../assets/projects/chalkboard-pic.webp";
 import resonancePreview from "../assets/projects/resonance-pic-1.webp";
 import smartBatchPreview from "../assets/projects/smart_batch_pdf-pic.webp";
 
@@ -13,6 +13,7 @@ I started with a BCA and am currently pursuing an MCA in Nagpur, learning by bui
 export const PROJECTS = [
   {
     title: "DevShow",
+    kind: "Web platform",
     image: devShowPreview,
     description:
       "A platform for developers to showcase their work, explore projects, and share what they are building.",
@@ -23,7 +24,9 @@ export const PROJECTS = [
     live: "https://devshow.yashgaurkar.me",
   },
   {
-    title: "Ledger — Job Application Tracker",
+    title: "Ledger",
+    subtitle: "Job Application Tracker",
+    kind: "Web application",
     image: ledgerPreview,
     description:
       "A job application tracker with authentication, user data isolation, and application history across hiring stages.",
@@ -33,20 +36,22 @@ export const PROJECTS = [
     live: "https://jobtracker.yashgaurkar.me/",
   },
   {
-    title: "JsonLens",
-    image: jsonLensPreview,
+    title: "Chalkboard",
+    kind: "Desktop app",
+    image: chalkboardPreview,
     description:
-      "A native Linux JSON viewer with tree view, search, and JSONPath queries.",
-    technologies: ["Rust", "GTK4", "Libadwaita"],
+      "An offline desktop whiteboard with bound arrows, inline Pango text, PNG and SVG export, and local .chalk files.",
+    technologies: ["Python", "GTK4", "Libadwaita"],
     keyDecision: null,
-    github: "https://github.com/yashG0/jsonlens",
-    live: "https://jsonlens.yashgaurkar.me",
+    github: "https://github.com/yashG0/chalkboard",
+    live: "https://chalkboard.yashgaurkar.me",
   },
   {
     title: "Resonance",
+    kind: "Desktop app",
     image: resonancePreview,
     description:
-      "A Linux-first, offline-friendly desktop client for testing HTTP APIs. Built with Rust and Slint, with local SQLite storage.",
+      "A Linux-first, offline-friendly desktop client for testing HTTP APIs, with local SQLite storage.",
     technologies: ["Rust", "Slint", "SQLite", "HTTP"],
     keyDecision: null,
     github: "https://github.com/yashG0/resonance-api-testing-platform",
@@ -54,9 +59,10 @@ export const PROJECTS = [
   },
   {
     title: "Smart Batch PDF Toolkit",
+    kind: "Local utility",
     image: smartBatchPreview,
     description:
-      "A local-first toolkit for batch PDF and image tasks, including merging, splitting, conversion, compression, and page extraction.",
+      "A local-first toolkit for batch PDF and image tasks: merge, split, convert, compress, and extract pages.",
     technologies: ["Python", "Streamlit", "PyMuPDF", "Pillow"],
     keyDecision: null,
     github:
@@ -69,6 +75,7 @@ export const CONTACT = {
   address: "Nagpur, India",
   email: "yashgaurkar0@gmail.com",
 };
+
 export const EDUCATION = [
   {
     period: "2025 — Present",

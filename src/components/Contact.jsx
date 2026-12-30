@@ -1,130 +1,95 @@
 import { CONTACT } from "../../constants/index.js";
 import { motion } from "framer-motion";
-import {
-	FiArrowUpRight,
-	FiGithub,
-	FiLinkedin,
-	FiMail,
-} from "react-icons/fi";
+import { FiArrowUpRight, FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
 
 export const Contact = () => {
 	return (
-		<section id="contact" className="scroll-mt-24 border-b border-neutral-900 py-12 sm:py-24">
-			<div className="mx-auto max-w-5xl px-1 sm:px-4">
+		<section id="contact" className="scroll-mt-20 py-14 sm:py-20">
+			<motion.div
+				initial={{ opacity: 0, y: 18 }}
+				whileInView={{ opacity: 1, y: 0 }}
+				viewport={{ once: true }}
+				transition={{ duration: 0.45 }}
+				className="mb-10"
+			>
+				<p className="font-mono-ui mb-3 text-xs uppercase tracking-[0.16em] text-[var(--fg-muted)]">
+					04 / Contact
+				</p>
+				<h2 className="font-display max-w-2xl text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-[var(--fg)] sm:text-4xl lg:text-[2.75rem]">
+					Let&apos;s build something useful.
+				</h2>
+				<p className="mt-3 max-w-xl text-[0.95rem] leading-7 text-[var(--fg-muted)]">
+					Open to entry-level backend roles, interesting projects, and
+					collaborations. Feel free to send an email.
+				</p>
+			</motion.div>
 
-				{/* HEADER */}
-				<motion.div
-					initial={{ opacity: 0, y: 30 }}
-					whileInView={{ opacity: 1, y: 0 }}
-					viewport={{ once: true }}
-					transition={{ duration: 0.6 }}
-					className="mb-8 sm:mb-16"
+			<div className="grid gap-4 md:grid-cols-2">
+				<a
+					href={`mailto:${CONTACT.email}`}
+					className="group rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)] transition-colors hover:border-[var(--accent)]"
 				>
-					<p className="mb-4 text-[11px] font-medium uppercase tracking-[0.22em] text-neutral-400">
-						04 / Contact
+					<div className="mb-6 flex items-center justify-between">
+						<span className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg)] text-[var(--fg)]">
+							<FiMail aria-hidden="true" />
+						</span>
+						<FiArrowUpRight
+							className="text-[var(--fg-muted)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]"
+							aria-hidden="true"
+						/>
+					</div>
+					<p className="font-mono-ui text-xs uppercase tracking-[0.14em] text-[var(--fg-muted)]">
+						Email
 					</p>
-
-					<h2 className="max-w-3xl text-4xl font-light leading-[1.08] tracking-[-0.045em] sm:text-5xl lg:text-6xl">
-						Let&apos;s build something{" "}
-						<span className="text-neutral-400">useful.</span>
-					</h2>
-
-					<p className="mt-6 max-w-xl text-[0.95rem] leading-7 text-neutral-400">
-						Have an idea, project, or opportunity worth discussing?
-						Feel free to reach out. I&apos;m always interested in
-						building interesting software.
+					<p className="mt-1 break-all text-base font-medium text-[var(--fg)]">
+						{CONTACT.email}
 					</p>
-				</motion.div>
+				</a>
 
-				{/* CONTACT GRID */}
-				<div className="grid gap-4 md:grid-cols-2">
-
-					{/* EMAIL */}
-					<motion.a
-						href={`mailto:${CONTACT.email}`}
-						initial={{ opacity: 0, y: 25 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true }}
-						transition={{ duration: 0.5 }}
-						className="group rounded-3xl border border-neutral-800/80 bg-neutral-950/55 p-5 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.9)] transition-all duration-300 hover:-translate-y-1 hover:border-neutral-700 hover:bg-neutral-900/65 sm:p-7"
-					>
-						<div className="mb-6 flex items-center justify-between sm:mb-10">
-							<div className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-800">
-								<FiMail className="text-neutral-400" aria-hidden="true" />
-							</div>
-
-							<FiArrowUpRight className="text-neutral-400 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-neutral-200" aria-hidden="true" />
-						</div>
-
-						<p className="mb-2 text-xs uppercase tracking-[0.2em] text-neutral-400">
-							Email
-						</p>
-
-						<p className="break-all text-sm text-neutral-200 sm:text-base">
-							{CONTACT.email}
-						</p>
-					</motion.a>
-
-					{/* LOCATION */}
-					<motion.div
-						initial={{ opacity: 0, y: 25 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true }}
-						transition={{ duration: 0.5, delay: 0.1 }}
-						className="rounded-3xl border border-neutral-800/80 bg-neutral-950/55 p-5 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.9)] sm:p-7"
-					>
-						<div className="mb-6 flex h-10 w-10 items-center justify-center rounded-full border border-neutral-800 sm:mb-10">
-							<span className="h-2 w-2 rounded-full bg-emerald-400" />
-						</div>
-
-						<p className="mb-2 text-xs uppercase tracking-[0.2em] text-neutral-400">
-							Based in
-						</p>
-
-						<p className="text-base text-neutral-200">
-							{CONTACT.address}
-						</p>
-					</motion.div>
-				</div>
-
-				{/* SOCIAL LINKS */}
-				<motion.div
-					initial={{ opacity: 0 }}
-					whileInView={{ opacity: 1 }}
-					viewport={{ once: true }}
-					transition={{ duration: 0.6, delay: 0.2 }}
-					className="mt-7 flex flex-wrap items-center gap-5 sm:mt-10 sm:gap-6"
-				>
-					<a
-						href="https://github.com/yashG0"
-						target="_blank"
-						rel="noopener noreferrer"
-						className="group flex items-center gap-2 text-sm text-neutral-400 transition-colors hover:text-neutral-100"
-					>
-						<FiGithub aria-hidden="true" />
-						GitHub
-						<FiArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-					</a>
-
-					<a
-						href="https://www.linkedin.com/in/yashg0/"
-						target="_blank"
-						rel="noopener noreferrer"
-						className="group flex items-center gap-2 text-sm text-neutral-400 transition-colors hover:text-neutral-100"
-					>
-						<FiLinkedin aria-hidden="true" />
-						LinkedIn
-						<FiArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-					</a>
-				</motion.div>
-
-				{/* FOOTER */}
-				<div className="mt-10 flex flex-col gap-2 border-t border-neutral-900 pt-5 text-[11px] text-neutral-400 sm:mt-20 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-6">
-					<span>© {new Date().getFullYear()} Yash Gaurkar</span>
-
-					<span>Built with React, Tailwind CSS &amp; Framer Motion</span>
+				<div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)]">
+					<div className="mb-6 flex items-center justify-between">
+						<span className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg)]">
+							<span className="h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />
+						</span>
+					</div>
+					<p className="font-mono-ui text-xs uppercase tracking-[0.14em] text-[var(--fg-muted)]">
+						Based in
+					</p>
+					<p className="mt-1 text-base font-medium text-[var(--fg)]">
+						{CONTACT.address}
+					</p>
 				</div>
 			</div>
+
+			<div className="mt-8 flex flex-wrap items-center gap-6">
+				<a
+					href="https://github.com/yashG0"
+					target="_blank"
+					rel="noopener noreferrer"
+					className="inline-flex items-center gap-2 text-sm font-medium text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]"
+				>
+					<FiGithub aria-hidden="true" />
+					GitHub
+					<FiArrowUpRight aria-hidden="true" />
+				</a>
+				<a
+					href="https://www.linkedin.com/in/yashg0/"
+					target="_blank"
+					rel="noopener noreferrer"
+					className="inline-flex items-center gap-2 text-sm font-medium text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]"
+				>
+					<FiLinkedin aria-hidden="true" />
+					LinkedIn
+					<FiArrowUpRight aria-hidden="true" />
+				</a>
+			</div>
+
+			<footer className="mt-14 flex flex-col gap-2 border-t border-[var(--border)] pt-6 text-xs text-[var(--fg-muted)] sm:flex-row sm:items-center sm:justify-between">
+				<span>© {new Date().getFullYear()} Yash Gaurkar</span>
+				<span className="font-mono-ui">
+					Built with React, Tailwind CSS &amp; Framer Motion
+				</span>
+			</footer>
 		</section>
 	);
 };

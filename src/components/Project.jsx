@@ -1,156 +1,228 @@
 import { PROJECTS } from "../../constants/index.js";
 import { motion } from "framer-motion";
-import { FiArrowUpRight, FiExternalLink, FiGithub } from "react-icons/fi";
+import { FiArrowUpRight, FiGithub } from "react-icons/fi";
+
+const primaryProjects = PROJECTS.slice(0, 2);
+const moreProjects = PROJECTS.slice(2);
+
+// eslint-disable-next-line react/prop-types
+function ProjectLinks({ project }) {
+	// eslint-disable-next-line react/prop-types
+	const { live, github, title } = project;
+	return (
+		<div className="mt-auto flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-4">
+			{live && (
+				<a
+					href={live}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={`Visit the live ${title} website`}
+					className="inline-flex items-center gap-1.5 rounded-md bg-[var(--btn-bg)] px-3 py-1.5 text-xs font-medium text-[var(--btn-fg)] transition-colors hover:bg-[var(--btn-hover)]"
+				>
+					Live site
+					<FiArrowUpRight aria-hidden="true" />
+				</a>
+			)}
+			{github && (
+				<a
+					href={github}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={`View ${title} source code on GitHub`}
+					className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--fg)] transition-colors hover:bg-[var(--surface-2)]"
+				>
+					<FiGithub aria-hidden="true" />
+					Source
+				</a>
+			)}
+		</div>
+	);
+}
+
+// eslint-disable-next-line react/prop-types
+function TechTags({ technologies }) {
+	return (
+		<div className="flex flex-wrap gap-1.5">
+			{/* eslint-disable-next-line react/prop-types */}
+			{technologies.map((tech) => (
+				<span
+					key={tech}
+					className="font-mono-ui rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-[11px] font-medium text-[var(--fg-secondary)]"
+				>
+					{tech}
+				</span>
+			))}
+		</div>
+	);
+}
 
 export const Project = () => {
 	return (
-		<section id="projects" className="scroll-mt-24 border-b border-neutral-900 py-10 sm:py-20">
-			<div className="mx-auto max-w-5xl px-1 sm:px-4">
-				{/* HEADER */}
-				<motion.div
-					initial={{ opacity: 0, y: 25 }}
-					whileInView={{ opacity: 1, y: 0 }}
-					viewport={{ once: true }}
-					transition={{ duration: 0.6 }}
-					className="mb-8 sm:mb-14"
-				>
-					<p className="mb-3 text-[11px] font-medium uppercase tracking-[0.22em] text-neutral-400">
+		<section
+			id="projects"
+			className="scroll-mt-20 border-b border-[var(--border)] py-14 sm:py-20"
+		>
+			<motion.div
+				initial={{ opacity: 0, y: 18 }}
+				whileInView={{ opacity: 1, y: 0 }}
+				viewport={{ once: true }}
+				transition={{ duration: 0.45 }}
+				className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
+			>
+				<div>
+					<p className="font-mono-ui mb-3 text-xs uppercase tracking-[0.16em] text-[var(--fg-muted)]">
 						03 / Projects
 					</p>
-
-					<h2 className="text-4xl font-light leading-[1.08] tracking-[-0.045em] sm:text-5xl">
-						Things I&apos;ve{" "}
-						<span className="text-neutral-400">built.</span>
+					<h2 className="font-display text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-[var(--fg)] sm:text-4xl lg:text-[2.75rem]">
+						Selected work.
 					</h2>
-
-					<p className="mt-4 max-w-xl text-[0.95rem] leading-7 text-neutral-400">
-						A selection of applications and tools I&apos;ve built
-						while exploring backend systems, APIs, and developer
-						tools.
+					<p className="mt-3 max-w-xl text-[0.95rem] leading-7 text-[var(--fg-muted)]">
+						Backend platforms, APIs, and desktop tools built to solve
+						practical problems.
 					</p>
-				</motion.div>
+				</div>
+				<p className="font-mono-ui text-xs text-[var(--fg-muted)]">
+					{PROJECTS.length} projects
+				</p>
+			</motion.div>
 
-				{/* PROJECT LIST */}
-				<div className="grid gap-3 sm:gap-4">
-					{PROJECTS.map((project, index) => (
-						<motion.article
-							key={project.title}
-							initial={{ opacity: 0, y: 25 }}
-							whileInView={{ opacity: 1, y: 0 }}
-							viewport={{ once: true }}
-							transition={{
-								duration: 0.5,
-								delay: index * 0.08,
-							}}
-							className="group rounded-2xl border border-neutral-800/80 bg-neutral-950/50 p-3.5 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.9)] transition-all duration-300 hover:border-neutral-700 hover:bg-neutral-950/75 sm:rounded-3xl sm:p-5 lg:p-6"
+			{/* Primary backend/web projects */}
+			<div className="grid gap-6 lg:grid-cols-2">
+				{primaryProjects.map((project, index) => (
+					<motion.article
+						key={project.title}
+						initial={{ opacity: 0, y: 18 }}
+						whileInView={{ opacity: 1, y: 0 }}
+						viewport={{ once: true }}
+						transition={{ duration: 0.45, delay: index * 0.06 }}
+						className="group flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)] transition-colors hover:border-[var(--border-strong)]"
+					>
+						<a
+							href={project.live || project.github}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="block overflow-hidden border-b border-[var(--border)] bg-[#0c0d0f]"
+							aria-label={`Open ${project.title}`}
 						>
-							<div className="grid grid-cols-[minmax(0,1fr)_76px] items-start gap-x-3 gap-y-4 min-[380px]:grid-cols-[minmax(0,1fr)_92px] sm:grid-cols-1 sm:gap-7 md:grid-cols-[48px_1fr_240px] lg:grid-cols-[80px_1fr_280px] md:items-center">
-								{/* NUMBER */}
-								<div className="hidden md:block">
-									<span className="text-sm tracking-widest text-neutral-400">
-										{String(index + 1).padStart(2, "0")}
+							<img
+								src={project.image}
+								alt={`${project.title} project preview`}
+								loading="lazy"
+								decoding="async"
+								className="aspect-[16/9] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+							/>
+						</a>
+
+						<div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
+							<div className="flex items-center justify-between gap-3">
+								<span className="font-mono-ui text-xs text-[var(--fg-muted)]">
+									{String(index + 1).padStart(2, "0")} · {project.kind}
+								</span>
+								{project.live && (
+									<span className="font-mono-ui inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--accent)]">
+										<span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+										Live
 									</span>
-								</div>
+								)}
+							</div>
 
-								{/* PROJECT INFO */}
-								<div>
-									<div className="mb-2 flex items-center gap-3">
-										<span className="text-xs text-neutral-400 md:hidden">
-											{String(index + 1).padStart(2, "0")}
+							<div>
+								<h3 className="text-xl font-semibold tracking-[-0.02em] text-[var(--fg)]">
+									{project.title}
+									{project.subtitle && (
+										<span className="font-normal text-[var(--fg-muted)]">
+											{" "}
+											— {project.subtitle}
 										</span>
+									)}
+								</h3>
+								<p className="mt-2 text-sm leading-6 text-[var(--fg-secondary)]">
+									{project.description}
+								</p>
+							</div>
 
-											<h3 className="min-w-0 text-lg font-medium leading-tight tracking-[-0.035em] text-neutral-100 transition-colors duration-300 group-hover:text-white sm:text-[1.4rem]">
+							{project.keyDecision && (
+								<p className="border-l-2 border-[var(--accent)] bg-[var(--accent-soft)] py-2 pl-3 pr-2 text-xs leading-5 text-[var(--fg-secondary)]">
+									<span className="font-semibold text-[var(--fg)]">
+										Key decision:
+									</span>{" "}
+									{project.keyDecision}
+								</p>
+							)}
+
+							<div className="mt-auto space-y-4">
+								<TechTags technologies={project.technologies} />
+								<ProjectLinks project={project} />
+							</div>
+						</div>
+					</motion.article>
+				))}
+			</div>
+
+			{/* More tools & desktop apps */}
+			<div className="mt-10">
+				<p className="font-mono-ui mb-4 text-xs uppercase tracking-[0.14em] text-[var(--fg-muted)]">
+					Desktop apps &amp; tools
+				</p>
+				<div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+					{moreProjects.map((project, idx) => {
+						const number = primaryProjects.length + idx + 1;
+						return (
+							<motion.article
+								key={project.title}
+								initial={{ opacity: 0, y: 18 }}
+								whileInView={{ opacity: 1, y: 0 }}
+								viewport={{ once: true }}
+								transition={{ duration: 0.45, delay: idx * 0.05 }}
+								className="group flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)] transition-colors hover:border-[var(--border-strong)]"
+							>
+								<a
+									href={project.live || project.github}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="block overflow-hidden border-b border-[var(--border)] bg-[#0c0d0f]"
+									aria-label={`Open ${project.title}`}
+								>
+									<img
+										src={project.image}
+										alt={`${project.title} project preview`}
+										loading="lazy"
+										decoding="async"
+										className="aspect-[16/10] w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+									/>
+								</a>
+
+								<div className="flex flex-1 flex-col gap-3.5 p-5">
+									<span className="font-mono-ui text-[11px] text-[var(--fg-muted)]">
+										{String(number).padStart(2, "0")} · {project.kind}
+									</span>
+
+									<div>
+										<h3 className="text-lg font-semibold tracking-[-0.02em] text-[var(--fg)]">
 											{project.title}
 										</h3>
-
+										<p className="mt-1.5 text-sm leading-6 text-[var(--fg-secondary)]">
+											{project.description}
+										</p>
 									</div>
 
-									<p className="mb-3 max-w-2xl text-[0.875rem] leading-6 text-neutral-400 sm:mb-4 sm:text-[0.925rem] sm:leading-7">
-										{project.description}
-									</p>
-
 									{project.keyDecision && (
-										<p className="mb-3 max-w-2xl border-l-2 border-emerald-400/50 pl-3 text-[0.825rem] leading-6 text-neutral-300 sm:mb-4 sm:text-[0.875rem]">
-											<span className="font-medium text-neutral-200">
+										<p className="border-l-2 border-[var(--accent)] bg-[var(--accent-soft)] py-2 pl-3 pr-2 text-xs leading-5 text-[var(--fg-secondary)]">
+											<span className="font-semibold text-[var(--fg)]">
 												Key decision:
 											</span>{" "}
 											{project.keyDecision}
 										</p>
 									)}
 
-									{/* TECHNOLOGIES */}
-									<div className="flex flex-wrap gap-2">
-										{project.technologies.map(
-											(technology) => (
-												<span
-													key={technology}
-													className="rounded-full border border-neutral-800 px-2.5 py-1 text-[11px] text-neutral-400 transition-colors duration-300 group-hover:border-neutral-700 group-hover:text-neutral-300"
-												>
-													{technology}
-												</span>
-											),
-										)}
-									</div>
-
-									{/* PROJECT LINKS */}
-									<div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-5">
-										{project.live && (
-											<a
-												href={project.live}
-												target="_blank"
-												rel="noopener noreferrer"
-												aria-label={`Visit the live ${project.title} website`}
-												className="inline-flex items-center gap-2 text-xs font-medium text-neutral-200 transition-colors hover:text-white"
-											>
-												<FiExternalLink className="text-neutral-400" aria-hidden="true" />
-												Live site
-											</a>
-										)}
-										{project.github && (
-											<a
-												href={project.github}
-												target="_blank"
-												rel="noopener noreferrer"
-												aria-label={`View ${project.title} source code on GitHub`}
-												className="inline-flex items-center gap-2 text-xs font-medium text-neutral-300 transition-colors hover:text-white"
-											>
-												<FiGithub className="text-neutral-400" aria-hidden="true" />
-												Source
-											</a>
-										)}
+									<div className="mt-auto space-y-3.5">
+										<TechTags technologies={project.technologies} />
+										<ProjectLinks project={project} />
 									</div>
 								</div>
-
-								{/* COMPACT IMAGE */}
-								<div className="relative col-start-2 row-start-1 h-24 w-[76px] overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950 min-[380px]:w-[92px] sm:col-auto sm:row-auto sm:h-52 sm:w-full sm:rounded-2xl md:h-40 lg:h-44">
-									{project.image ? (
-										<img
-											src={project.image}
-											alt={`${project.title} project preview`}
-											loading="lazy"
-											decoding="async"
-											className="h-full w-full object-cover opacity-80 transition-all duration-500 group-hover:scale-105 group-hover:opacity-100"
-										/>
-									) : (
-										<div
-											aria-label={`${project.title} preview`}
-											className="flex h-full items-center justify-center bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-neutral-800 via-neutral-950 to-black"
-										>
-											<span className="font-mono text-6xl font-light tracking-[-0.12em] text-neutral-400 transition-colors duration-500 group-hover:text-neutral-200">
-												{project.monogram}
-											</span>
-										</div>
-									)}
-
-									<div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/40 to-transparent" />
-
-									<div className="absolute bottom-2 right-2 flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-black/50 text-neutral-300 opacity-100 backdrop-blur-sm transition-all duration-300 sm:bottom-3 sm:right-3 sm:h-8 sm:w-8 sm:opacity-0 sm:group-hover:opacity-100">
-										<FiArrowUpRight />
-									</div>
-								</div>
-							</div>
-						</motion.article>
-					))}
+							</motion.article>
+						);
+					})}
 				</div>
 			</div>
 		</section>

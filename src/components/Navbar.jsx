@@ -1,52 +1,126 @@
-import { FaGithub, FaHackerrank, FaLinkedinIn } from "react-icons/fa";
+import { useEffect, useState } from "react";
+import { FaGithub } from "react-icons/fa";
+import { FiMonitor, FiMoon, FiSun } from "react-icons/fi";
+import { BrandMark } from "./BrandMark.jsx";
 
 const links = [
 	{ label: "About", href: "#about" },
+	{ label: "Skills", href: "#skills" },
 	{ label: "Projects", href: "#projects" },
 ];
 
+const themeOptions = [
+	{ value: "system", label: "System theme", icon: FiMonitor },
+	{ value: "light", label: "Light theme", icon: FiSun },
+	{ value: "dark", label: "Dark theme", icon: FiMoon },
+];
+
 export function Navbar() {
+	const [theme, setTheme] = useState(() => {
+		try {
+			return document.documentElement.getAttribute("data-theme") || "system";
+		} catch {
+			return "system";
+		}
+	});
+
+	useEffect(() => {
+		document.documentElement.setAttribute("data-theme", theme);
+		try {
+			localStorage.setItem("portfolio-theme", theme);
+		} catch {
+			// ignore storage restrictions
+		}
+	}, [theme]);
+
+	const handleThemeKeyDown = (e, idx) => {
+		if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+			e.preventDefault();
+			setTheme(themeOptions[(idx + 1) % themeOptions.length].value);
+		} else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+			e.preventDefault();
+			setTheme(themeOptions[(idx - 1 + themeOptions.length) % themeOptions.length].value);
+		}
+	};
+
 	return (
-		<nav
-			className="sticky top-2 z-50 mx-auto mb-6 flex w-full max-w-6xl items-center justify-between gap-1 rounded-full border border-neutral-800/90 bg-black/65 px-2 py-2 shadow-lg shadow-black/20 backdrop-blur-xl sm:top-4 sm:mb-8 sm:gap-2 sm:px-5 sm:py-2.5"
-			aria-label="Main navigation"
-		>
-			<a href="#home" className="flex shrink-0 items-center gap-2.5" aria-label="Yash Gaurkar home">
-				<img src="/favicon.svg" alt="" aria-hidden="true" className="h-9 w-9" />
-				<span className="hidden text-sm font-medium tracking-wide text-neutral-200 sm:inline">Yash Gaurkar</span>
-			</a>
+		<header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--header-bg)] backdrop-blur-md">
+			<nav
+				className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8"
+				aria-label="Main navigation"
+			>
+				<a
+					href="#home"
+					className="flex shrink-0 items-center gap-2.5 text-[var(--fg)] transition-opacity hover:opacity-80"
+					aria-label="Yash Gaurkar home"
+				>
+					<BrandMark className="h-6 w-6 shrink-0" />
+					<span className="hidden text-sm font-semibold tracking-[-0.015em] sm:inline">
+						Yash Gaurkar
+					</span>
+				</a>
 
-			<div className="hidden items-center gap-1 rounded-full border border-neutral-800/70 bg-neutral-950/60 p-1 md:flex">
-				{links.map((link) => (
-					<a key={link.href} href={link.href} className="rounded-full px-4 py-2 text-xs text-neutral-400 transition-colors hover:bg-neutral-800/70 hover:text-white">
-						{link.label}
-					</a>
-				))}
-			</div>
-			<div className="flex items-center gap-0.5 md:hidden">
-				{links.map((link) => (
-					<a key={link.href} href={link.href} className="rounded-full px-2.5 py-2 text-[11px] text-neutral-400 transition-colors hover:bg-neutral-800/70 hover:text-white sm:px-3 sm:text-xs">
-						{link.label}
-					</a>
-				))}
-			</div>
+				<div className="flex items-center gap-1 sm:gap-2">
+					{links.map((link) => (
+						<a
+							key={link.href}
+							href={link.href}
+							className="rounded-md px-2 py-1.5 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--fg)] sm:px-3 sm:text-sm"
+						>
+							{link.label}
+						</a>
+					))}
+				</div>
 
-			<div className="flex items-center gap-1.5 sm:gap-2">
-				<div className="hidden items-center gap-1 border-r border-neutral-800 pr-2 sm:flex lg:gap-1.5 lg:pr-3">
-					<a href="https://www.linkedin.com/in/yashg0/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-neutral-800 hover:text-white">
-						<FaLinkedinIn className="text-sm" />
+				<div className="flex items-center gap-1.5 sm:gap-2.5">
+					<div
+						className="inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--surface)] p-0.5"
+						role="radiogroup"
+						aria-label="Color theme"
+					>
+						{themeOptions.map((opt, idx) => {
+							const Icon = opt.icon;
+							const active = theme === opt.value;
+							return (
+								<button
+									key={opt.value}
+									type="button"
+									role="radio"
+									aria-checked={active}
+									aria-label={opt.label}
+									title={opt.label}
+									onClick={() => setTheme(opt.value)}
+									onKeyDown={(e) => handleThemeKeyDown(e, idx)}
+									className={`flex h-7 w-7 cursor-pointer items-center justify-center rounded-md transition-colors ${
+										active
+											? "bg-[var(--surface-2)] text-[var(--fg)]"
+											: "text-[var(--fg-muted)] hover:text-[var(--fg)]"
+									}`}
+								>
+									<Icon className="h-3.5 w-3.5" aria-hidden="true" />
+								</button>
+							);
+						})}
+					</div>
+
+					<a
+						href="https://github.com/yashG0"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="GitHub"
+						className="hidden h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg)] md:flex"
+					>
+						<FaGithub className="h-4 w-4" aria-hidden="true" />
 					</a>
-					<a href="https://github.com/yashG0" target="_blank" rel="noreferrer" aria-label="GitHub" className="flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-neutral-800 hover:text-white">
-						<FaGithub className="text-sm" />
-					</a>
-					<a href="https://www.hackerrank.com/profile/yashgaurkar0" target="_blank" rel="noreferrer" aria-label="HackerRank" className="flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-neutral-800 hover:text-white">
-						<FaHackerrank className="text-sm" />
+
+					<a
+						href="#contact"
+						className="hidden shrink-0 items-center gap-1.5 rounded-lg bg-[var(--btn-bg)] px-3.5 py-2 text-xs font-medium text-[var(--btn-fg)] transition-colors hover:bg-[var(--btn-hover)] sm:inline-flex"
+					>
+						Let&apos;s talk
 					</a>
 				</div>
-				<a href="#contact" className="inline-flex shrink-0 items-center gap-1 rounded-full bg-neutral-100 px-3 py-2.5 text-[11px] font-medium text-neutral-950 transition-colors hover:bg-white sm:gap-2 sm:px-5 sm:text-xs">
-					<span className="sm:hidden">Contact</span><span className="hidden sm:inline">Let&apos;s talk</span><span aria-hidden="true">↗</span>
-				</a>
-			</div>
-		</nav>
+			</nav>
+		</header>
 	);
 }

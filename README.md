@@ -81,13 +81,13 @@ A job application tracker with authentication, user data isolation, and applicat
 
 **Technologies:** Django REST Framework, PostgreSQL, React
 
-### JsonLens
+### Chalkboard
 
-A native Linux JSON viewer with tree view, search, and JSONPath queries.
+An offline desktop whiteboard with bound arrows, inline Pango text, PNG and SVG export, and local `.chalk` files.
 
-[Live site](https://jsonlens.yashgaurkar.me) · [GitHub](https://github.com/yashG0/jsonlens)
+[Live site](https://chalkboard.yashgaurkar.me) · [GitHub](https://github.com/yashG0/chalkboard)
 
-**Technologies:** Rust, GTK4, Libadwaita
+**Technologies:** Python, GTK4, Libadwaita
 
 ### Resonance
 

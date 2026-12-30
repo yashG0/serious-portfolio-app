@@ -30,7 +30,7 @@ const categories = [
 	},
 	{
 		title: "Backend",
-		description: "APIs, data, and application architecture.",
+		description: "APIs, validation, and relational storage.",
 		items: [
 			{ name: "FastAPI", icon: SiFastapi },
 			{ name: "Pydantic", icon: SiPydantic },
@@ -40,7 +40,7 @@ const categories = [
 	},
 	{
 		title: "Frontend",
-		description: "Interfaces focused on clarity and usability.",
+		description: "Clean interfaces wired to backend APIs.",
 		items: [
 			{ name: "React", icon: FaReact },
 			{ name: "Tailwind CSS", icon: SiTailwindcss },
@@ -49,7 +49,7 @@ const categories = [
 	},
 	{
 		title: "Tools & Infrastructure",
-		description: "Tools I use to build, test, and ship software.",
+		description: "Day-to-day tooling to build, test, and ship.",
 		items: [
 			{ name: "Git", icon: FaGitAlt },
 			{ name: "GitHub", icon: FaGithub },
@@ -61,85 +61,77 @@ const categories = [
 
 export const Technologies = () => {
 	return (
-		<section className="scroll-mt-24 border-b border-neutral-900 py-10 sm:py-20">
-			<div className="mx-auto max-w-6xl px-1 sm:px-4">
-				{/* HEADER */}
-				<motion.div
-					initial={{ opacity: 0, y: 30 }}
-					whileInView={{ opacity: 1, y: 0 }}
-					viewport={{ once: true }}
-					transition={{ duration: 0.6 }}
-					className="mb-8 sm:mb-14"
-				>
-					<p className="mb-3 text-[11px] font-medium uppercase tracking-[0.22em] text-neutral-400">
-						02 / Skills
-					</p>
+		<section
+			id="skills"
+			className="scroll-mt-20 border-b border-[var(--border)] py-14 sm:py-20"
+		>
+			<motion.div
+				initial={{ opacity: 0, y: 18 }}
+				whileInView={{ opacity: 1, y: 0 }}
+				viewport={{ once: true }}
+				transition={{ duration: 0.45 }}
+				className="mb-10"
+			>
+				<p className="font-mono-ui mb-3 text-xs uppercase tracking-[0.16em] text-[var(--fg-muted)]">
+					02 / Skills
+				</p>
+				<h2 className="font-display text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-[var(--fg)] sm:text-4xl lg:text-[2.75rem]">
+					Tools I use to build.
+				</h2>
+				<p className="mt-3 max-w-2xl text-[0.95rem] leading-7 text-[var(--fg-muted)]">
+					A focused set of technologies across backend services, databases,
+					web interfaces, and Linux infrastructure.
+				</p>
+			</motion.div>
 
-					<h2 className="text-4xl font-light leading-[1.08] tracking-[-0.045em] sm:text-5xl lg:text-6xl">
-						Tools I use to{" "}
-						<span className="text-neutral-400">build.</span>
-					</h2>
-
-					<p className="mt-5 max-w-2xl text-[0.95rem] leading-7 text-neutral-400">
-						A focused set of technologies I use across backend
-						systems, web applications, databases, and development
-						infrastructure.
-					</p>
-				</motion.div>
-
-				{/* SKILL GRID */}
-				<div className="grid gap-5 md:grid-cols-2">
-					{categories.map((category, categoryIndex) => (
-						<motion.div
-							key={category.title}
-							initial={{ opacity: 0, y: 30 }}
-							whileInView={{ opacity: 1, y: 0 }}
-							viewport={{ once: true }}
-							transition={{
-								duration: 0.5,
-								delay: categoryIndex * 0.1,
-							}}
-							className="group rounded-3xl border border-neutral-800/80 bg-neutral-950/55 p-4 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.9)] transition-all duration-300 hover:-translate-y-1 hover:border-neutral-700 hover:bg-neutral-900/65 sm:p-7"
-						>
-							{/* CATEGORY HEADER */}
-							<div className="mb-7 flex items-start justify-between">
-								<div>
-										<h3 className="text-lg font-medium tracking-[-0.02em] text-neutral-100">
-										{category.title}
-									</h3>
-
-									<p className="mt-2 text-[0.875rem] leading-6 text-neutral-400">
-										{category.description}
-									</p>
-								</div>
-
-								<span className="text-sm text-neutral-400">
-									0{categoryIndex + 1}
-								</span>
+			<div className="grid gap-4 md:grid-cols-2">
+				{categories.map((category, categoryIndex) => (
+					<motion.div
+						key={category.title}
+						initial={{ opacity: 0, y: 18 }}
+						whileInView={{ opacity: 1, y: 0 }}
+						viewport={{ once: true }}
+						transition={{
+							duration: 0.45,
+							delay: categoryIndex * 0.05,
+						}}
+						className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-card)] sm:p-6"
+					>
+						<div className="mb-5 flex items-start justify-between gap-4">
+							<div>
+								<h3 className="text-base font-semibold tracking-[-0.015em] text-[var(--fg)]">
+									{category.title}
+								</h3>
+								<p className="mt-1 text-sm text-[var(--fg-muted)]">
+									{category.description}
+								</p>
 							</div>
+							<span className="font-mono-ui text-xs text-[var(--fg-muted)]">
+								0{categoryIndex + 1}
+							</span>
+						</div>
 
-							{/* SKILLS */}
-							<div className="grid grid-cols-2 gap-2 sm:gap-3">
-								{category.items.map((item) => {
-									const Icon = item.icon;
-
-									return (
-										<div
-											key={item.name}
-											className="flex min-w-0 items-center gap-2 rounded-xl border border-neutral-800/70 bg-black/20 px-2.5 py-2.5 transition-all duration-300 hover:border-emerald-400/30 hover:bg-emerald-400/[0.04] sm:gap-3 sm:px-4 sm:py-3"
-										>
-											<Icon className="shrink-0 text-xl text-neutral-400 transition-colors duration-300 group-hover:text-neutral-200 sm:text-2xl" />
-
-											<span className="truncate text-[12px] text-neutral-400 sm:text-sm">
-												{item.name}
-											</span>
-										</div>
-									);
-								})}
-							</div>
-						</motion.div>
-					))}
-				</div>
+						<div className="grid grid-cols-2 gap-2.5">
+							{category.items.map((item) => {
+								const Icon = item.icon;
+								return (
+									<div
+										key={item.name}
+										className="flex min-w-0 items-center gap-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 transition-colors hover:border-[var(--border-strong)]"
+									>
+										<Icon
+											className="h-4 w-4 shrink-0 text-[var(--fg-secondary)]"
+											aria-hidden="true"
+										/>
+										<span className="truncate text-xs font-medium text-[var(--fg)] sm:text-sm">
+											{item.name}
+										</span>
+									</div>
+								);
+							})}
+						</div>
+					</motion.div>
+				))}
 			</div>
 		</section>
 	);

@@ -4,152 +4,119 @@ import PROFILE_PIC from "../../assets/picture/mypic.webp";
 
 export const About = () => {
 	return (
-		<section id="about" className="scroll-mt-24 border-b border-neutral-900 py-10 sm:py-20">
-			<div className="mx-auto max-w-6xl px-1 sm:px-4">
-				{/* HEADER */}
+		<section
+			id="about"
+			className="scroll-mt-20 border-b border-[var(--border)] py-14 sm:py-20"
+		>
+			<motion.div
+				initial={{ opacity: 0, y: 18 }}
+				whileInView={{ opacity: 1, y: 0 }}
+				viewport={{ once: true }}
+				transition={{ duration: 0.45 }}
+				className="mb-10"
+			>
+				<p className="font-mono-ui mb-3 text-xs uppercase tracking-[0.16em] text-[var(--fg-muted)]">
+					01 / About
+				</p>
+				<h2 className="font-display text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-[var(--fg)] sm:text-4xl lg:text-[2.75rem]">
+					I like knowing what happens underneath.
+				</h2>
+			</motion.div>
+
+			<div className="grid gap-6 lg:grid-cols-[1.35fr_0.65fr]">
 				<motion.div
-					initial={{ opacity: 0, y: 30 }}
+					initial={{ opacity: 0, y: 18 }}
 					whileInView={{ opacity: 1, y: 0 }}
 					viewport={{ once: true }}
-					transition={{ duration: 0.6 }}
-					className="mb-8 sm:mb-14"
+					transition={{ duration: 0.45 }}
+					className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)] sm:p-8"
 				>
-					<p className="mb-3 text-[11px] font-medium uppercase tracking-[0.22em] text-neutral-400">
-						01 / About
+					<div className="mb-7 flex items-center justify-between gap-4">
+						<div className="flex items-center gap-3">
+							<img
+								src={PROFILE_PIC}
+								alt="Yash Gaurkar"
+								width="320"
+								height="320"
+								loading="lazy"
+								decoding="async"
+								className="h-12 w-12 rounded-full border border-[var(--border-strong)] object-cover object-[center_30%]"
+							/>
+							<div>
+								<p className="text-sm font-semibold text-[var(--fg)]">
+									Yash Gaurkar
+								</p>
+								<p className="font-mono-ui text-xs text-[var(--fg-muted)]">
+									Backend Developer · Nagpur
+								</p>
+							</div>
+						</div>
+					</div>
+
+					<p className="max-w-2xl text-[0.975rem] leading-7 text-[var(--fg-secondary)]">
+						I&apos;m a developer focused on backend development, APIs,
+						databases, and developer tools. I learn by building practical
+						software and understanding how systems work from storage to
+						response.
 					</p>
 
-					<h2 className="text-4xl font-light leading-[1.08] tracking-[-0.045em] sm:text-5xl lg:text-6xl">
-						A little about{" "}
-						<span className="text-neutral-400">me.</span>
-					</h2>
+					<div className="mt-8 divide-y divide-[var(--border)] border-t border-[var(--border)]">
+						{PROFILE.map((item) => (
+							<div
+								key={item.label}
+								className="grid grid-cols-[28px_1fr] gap-x-3 gap-y-1 py-4 sm:grid-cols-[36px_210px_1fr] sm:items-baseline sm:gap-4"
+							>
+								<span className="font-mono-ui text-xs text-[var(--fg-muted)]">
+									{item.label}
+								</span>
+								<h3 className="text-sm font-semibold text-[var(--fg)]">
+									{item.title}
+								</h3>
+								<p className="col-span-2 text-sm leading-6 text-[var(--fg-muted)] sm:col-span-1">
+									{item.description}
+								</p>
+							</div>
+						))}
+					</div>
 				</motion.div>
 
-				{/* MAIN GRID */}
-				<div className="grid gap-6 lg:grid-cols-5">
-					{/* PROFILE */}
-					<motion.div
-						initial={{ opacity: 0, x: -30 }}
-						whileInView={{ opacity: 1, x: 0 }}
-						viewport={{ once: true }}
-						transition={{ duration: 0.6 }}
-						className="group relative rounded-3xl border border-neutral-800/80 bg-neutral-950/55 p-5 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.9)] transition-colors duration-300 hover:border-neutral-700 sm:p-7 lg:col-span-3 lg:p-8"
-					>
-						<div className="mb-10">
-							<div className="mb-6 flex items-center justify-between gap-4">
-								<div className="flex items-center gap-3">
-									<span className="h-2 w-2 rounded-full bg-emerald-400" />
+				<motion.div
+					initial={{ opacity: 0, y: 18 }}
+					whileInView={{ opacity: 1, y: 0 }}
+					viewport={{ once: true }}
+					transition={{ duration: 0.45, delay: 0.08 }}
+					className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)] sm:p-8"
+				>
+					<p className="font-mono-ui text-xs uppercase tracking-[0.16em] text-[var(--fg-muted)]">
+						Education
+					</p>
+					<h3 className="mt-2 text-lg font-semibold tracking-[-0.015em] text-[var(--fg)]">
+						Academic background
+					</h3>
 
-									<span className="text-xs uppercase tracking-[0.2em] text-neutral-400">
-										Backend Developer
-									</span>
-								</div>
-
-								<img
-									src={PROFILE_PIC}
-									alt="Yash Gaurkar"
-									width="320"
-									height="320"
-									loading="lazy"
-									decoding="async"
-									className="h-12 w-12 rounded-full border border-neutral-700 object-cover object-[center_32%] opacity-90 ring-4 ring-neutral-900/70"
+					<div className="mt-7 space-y-6">
+						{EDUCATION.map((item) => (
+							<div
+								key={item.degree}
+								className="relative border-l-2 border-[var(--border)] pl-5"
+							>
+								<span
+									aria-hidden="true"
+									className="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-[var(--accent)]"
 								/>
+								<p className="font-mono-ui text-[11px] uppercase tracking-[0.08em] text-[var(--fg-muted)]">
+									{item.period}
+								</p>
+								<h4 className="mt-1 text-sm font-semibold text-[var(--fg)]">
+									{item.degree}
+								</h4>
+								<p className="mt-0.5 text-sm text-[var(--fg-muted)]">
+									{item.institution}
+								</p>
 							</div>
-
-							<h3 className="max-w-xl text-[1.75rem] font-light leading-[1.12] tracking-[-0.04em] text-neutral-100 sm:text-[2.15rem]">
-								I like knowing what happens{" "}
-								<span className="text-neutral-400">
-									underneath.
-								</span>
-							</h3>
-
-							<p className="mt-6 max-w-xl text-[0.95rem] leading-7 text-neutral-400">
-								I&apos;m a developer focused on backend
-								development, APIs, databases, and developer
-								tools. I learn by building practical software
-								and understanding how systems work from storage
-								to response.
-							</p>
-						</div>
-
-						{/* PROFILE POINTS */}
-						<div className="divide-y divide-neutral-900 border-t border-neutral-900">
-							{PROFILE.map((item, index) => (
-								<motion.div
-									key={item.label}
-									initial={{ opacity: 0, y: 15 }}
-									whileInView={{ opacity: 1, y: 0 }}
-									viewport={{ once: true }}
-									transition={{
-										duration: 0.4,
-										delay: index * 0.1,
-									}}
-									className="grid grid-cols-[30px_1fr] gap-x-3 gap-y-1 py-3 sm:grid-cols-[50px_190px_1fr] sm:gap-4 sm:py-5"
-								>
-									<span className="text-xs text-neutral-400">
-										{item.label}
-									</span>
-
-									<h4 className="text-sm font-medium text-neutral-200">
-										{item.title}
-									</h4>
-
-									<p className="col-span-2 text-[0.825rem] leading-5 text-neutral-400 sm:col-span-1 sm:text-[0.875rem] sm:leading-6">
-										{item.description}
-									</p>
-								</motion.div>
-							))}
-						</div>
-					</motion.div>
-
-					{/* EDUCATION */}
-					<motion.div
-						initial={{ opacity: 0, x: 30 }}
-						whileInView={{ opacity: 1, x: 0 }}
-						viewport={{ once: true }}
-						transition={{ duration: 0.6, delay: 0.1 }}
-						className="relative overflow-hidden rounded-3xl border border-neutral-800/80 bg-neutral-950/55 p-5 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.9)] sm:p-7 lg:col-span-2 lg:p-8"
-					>
-						<div className="mb-10">
-							<p className="text-xs uppercase tracking-[0.2em] text-neutral-400">
-								Education
-							</p>
-
-							<h3 className="mt-2 text-2xl font-light leading-tight tracking-[-0.03em] text-neutral-100">
-								Academic Background
-							</h3>
-						</div>
-
-						<div className="space-y-6 sm:space-y-8">
-							{EDUCATION.map((item, index) => (
-								<motion.div
-									key={item.degree}
-									initial={{ opacity: 0, y: 15 }}
-									whileInView={{ opacity: 1, y: 0 }}
-									viewport={{ once: true }}
-									transition={{
-										duration: 0.4,
-										delay: index * 0.15,
-									}}
-									className="group relative border-l border-neutral-800 pl-6"
-								>
-									<div className="absolute -left-1.25 top-1 h-2 w-2 rounded-full bg-neutral-700 ring-4 ring-neutral-950 transition-colors group-hover:bg-emerald-400" />
-
-									<p className="mb-2 text-xs uppercase tracking-wider text-neutral-400">
-										{item.period}
-									</p>
-
-									<h4 className="text-base font-medium text-neutral-200">
-										{item.degree}
-									</h4>
-
-									<p className="mt-1 text-sm text-neutral-400">
-										{item.institution}
-									</p>
-								</motion.div>
-							))}
-						</div>
-					</motion.div>
-				</div>
+						))}
+					</div>
+				</motion.div>
 			</div>
 		</section>
 	);
