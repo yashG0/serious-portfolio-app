@@ -29,8 +29,8 @@ const skillGroups = [
 		note: "Core languages across services and interfaces.",
 		items: [
 			{ name: "Python", icon: FaPython, primary: true },
-			{ name: "Go", icon: SiGo, primary: true },
 			{ name: "SQL", icon: FiDatabase, primary: true },
+			{ name: "Go", icon: SiGo },
 			{ name: "TypeScript", icon: SiTypescript },
 			{ name: "JavaScript", icon: FaJs },
 		],
@@ -41,7 +41,7 @@ const skillGroups = [
 		note: "Service logic, validation, auth, and migrations.",
 		items: [
 			{ name: "FastAPI", icon: SiFastapi, primary: true },
-			{ name: "Django REST Framework", icon: SiDjango, primary: true },
+			{ name: "Django REST Framework", icon: SiDjango },
 			{ name: "Pydantic", icon: SiPydantic },
 			{ name: "SQLAlchemy", icon: FiBox },
 			{ name: "Alembic", icon: FiLayers },
@@ -105,8 +105,7 @@ export const Technologies = () => {
 					<span className="text-[var(--accent)]">.</span>
 				</h2>
 				<p className="mt-3 max-w-[56ch] text-[0.95rem] leading-[1.7] text-[var(--fg-muted)] sm:text-base">
-					A focused stack centered on Python and Go backends, relational
-					databases, and clean tooling on Linux.
+					A focused stack centred on Python, FastAPI and PostgreSQL, built and run on Linux.
 				</p>
 			</motion.div>
 
